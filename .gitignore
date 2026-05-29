@@ -1,0 +1,8 @@
+node_modules/
+.mcp.json
+.claude/
+.agents/
+skills-lock.json
+Temporary Screenshots/
+screenshot.mjs
+ribbon-animation/

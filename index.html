@@ -3,7 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="7cc3ed4f843741a6" />
   <title>Forward For Men — Lewz</title>
+  <link rel="icon" href="Temporary%20Screenshots/Lewz%20Logo%20no%20Background.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="Temporary%20Screenshots/Lewz%20Logo%20no%20Background.jpg" />
+  <meta property="og:title" content="Forward For Men — Lewz" />
+  <meta property="og:description" content="Join Lewz on his run to raise awareness for men's mental health." />
+  <meta property="og:image" content="Temporary%20Screenshots/Lewz%20Logo%20no%20Background.jpg" />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Lewz Forward For Men",
+    "logo": "Temporary%20Screenshots/Lewz%20Logo%20no%20Background.jpg"
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
@@ -753,7 +768,6 @@
       background: var(--gold-bdr); flex-shrink: 0;
     }
     @media (max-width: 639px) { .partner-divider { display: none; } }
-    .partner-text {}
     .partner-eyebrow {
       font-family: 'Poppins', sans-serif;
       font-size: .62rem; font-weight: 600;
@@ -874,6 +888,88 @@
     .hero-partner-logo {
       height: 38px; width: auto; display: block;
     }
+
+    /* =============================================
+       COLLABORATORS
+    ============================================= */
+    .collab-wrap {
+      margin-top: 2.5rem;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 1rem;
+    }
+    .collab-eyebrow {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900; text-transform: uppercase;
+      letter-spacing: -.025em; line-height: 1.05;
+      color: var(--gold);
+    }
+    .collab-link {
+      display: block;
+      overflow: hidden;
+      transition: opacity .2s, transform .2s;
+    }
+    .collab-link:hover { opacity: .85; transform: translateY(-2px); }
+    .collab-link img {
+      display: block; width: min(420px, 85vw); height: auto;
+    }
+    .collab-code {
+      font-size: clamp(1rem, 3.5vw, 1.35rem); font-weight: 900;
+      text-transform: uppercase; letter-spacing: -.01em;
+      line-height: 1.3; color: var(--t1);
+      text-align: center; margin-top: -.4rem;
+    }
+    .collab-code strong {
+      color: var(--gold);
+      font-size: clamp(1.1rem, 4.5vw, 1.6rem); letter-spacing: .04em;
+    }
+
+    /* =============================================
+       HERO ACHIEVEMENT BLOCK
+    ============================================= */
+    .hero-achievement {
+      margin-top: 2.75rem;
+      padding: 1.75rem 2.5rem;
+      background: var(--maroon);
+      border: 1px solid rgba(201,160,74,.45);
+      display: inline-flex; flex-direction: column;
+      align-items: center; gap: .6rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-achievement::before {
+      content: '★';
+      position: absolute; font-size: 9rem; font-weight: 900;
+      color: rgba(201,160,74,.06); right: -1rem; bottom: -2.5rem;
+      line-height: 1; pointer-events: none;
+    }
+    .ha-badge {
+      display: inline-flex; align-items: center; gap: .55rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: .65rem; font-weight: 700;
+      letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .ha-badge svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .ha-amount {
+      font-size: clamp(2.8rem, 8vw, 4.5rem);
+      font-weight: 900; letter-spacing: -.04em; line-height: 1;
+      color: #f0eae0;
+    }
+    .ha-amount .ha-unit { font-size: 55%; color: var(--gold); font-weight: 700; }
+    .ha-sub {
+      font-family: 'Poppins', sans-serif;
+      font-size: .82rem; color: rgba(240,234,224,.6); letter-spacing: .02em;
+    }
+    .ha-over {
+      font-family: 'Poppins', sans-serif;
+      font-size: .75rem; color: var(--gold);
+      font-weight: 600; letter-spacing: .05em;
+    }
+
+    /* Exceeded state for donation progress bar */
+    .sc-bar.exceeded {
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(30,107,60,.55);
+    }
   </style>
 </head>
 <body>
@@ -897,6 +993,32 @@
           <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
           <circle cx="12" cy="12" r="4"/>
           <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.tiktok.com/@l.e.w.z" target="_blank" rel="noopener noreferrer" class="nav-ig" aria-label="TikTok">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.01a8.16 8.16 0 0 0 4.77 1.52V7.07a4.85 4.85 0 0 1-1-.38z"/>
+        </svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.facebook.com/profile.php?id=61590476155558" target="_blank" rel="noopener noreferrer" class="nav-ig" aria-label="Facebook">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://linktr.ee/Lewzinmotion" target="_blank" rel="noopener noreferrer" class="nav-ig" aria-label="Linktree">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="3" x2="12" y2="10"/>
+          <line x1="12" y1="10" x2="7" y2="5"/>
+          <line x1="12" y1="10" x2="17" y2="5"/>
+          <line x1="12" y1="14" x2="5" y2="9"/>
+          <line x1="12" y1="14" x2="19" y2="9"/>
+          <line x1="12" y1="14" x2="12" y2="21"/>
         </svg>
       </a>
     </li>
@@ -947,6 +1069,16 @@
     </p>
 
     <a href="https://whydonate.com/fundraising/forward-for-men-richmondfoundation" target="_blank" rel="noopener noreferrer" class="hero-cta hero-anim" style="transition-delay:.46s">Donate Now</a>
+
+    <div class="hero-achievement hero-anim" style="transition-delay:.56s">
+      <div class="ha-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        €4,000 Target Exceeded
+      </div>
+      <div class="ha-amount"><span class="ha-unit">€</span>5,417</div>
+      <div class="ha-sub">raised for men's mental health</div>
+      <div class="ha-over">+€1,417 beyond the goal — thank you all.</div>
+    </div>
 
   </div>
 
@@ -1033,7 +1165,7 @@
         <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <div class="sc-label">Campaign Week</div>
         <div class="sc-num"><span id="val-wk">—</span><span class="unit"> / 4</span></div>
-        <div class="sc-note" id="wk-label">Starts 1 June 2025</div>
+        <div class="sc-note" id="wk-label">Starts 1 June 2026</div>
         <div class="w-pips" id="w-pips"></div>
         <div class="sc-bar-wrap"><div class="sc-bar" id="bar-wk"></div></div>
         <div class="sc-bar-meta"><span id="pct-wk">0%</span><span>28 days</span></div>
@@ -1061,12 +1193,10 @@
       <svg class="ac-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
       <h3 class="ac-title">The Challenge</h3>
       <div class="ac-body">
-        <p>28 days. One team. Goal: <strong style="color:var(--gold)">€1,000 per week — €4,000 by 28 June.</strong> Every kilometre earned through donations and community support.</p>
+        <p>28 days. One team. Goal: <strong style="color:var(--gold)">€4,000 by 28 June.</strong> Every kilometre earned through donations and community support.</p>
         <ul class="ac-list">
           <li>Daily running updates throughout June</li>
           <li>Mental health quotes and questions</li>
-          <li>Sponsor shoutouts</li>
-          <li>Friday forfeits — the internet decides, the team delivers</li>
           <li>Weekly recaps and final community run details</li>
         </ul>
       </div>
@@ -1081,7 +1211,7 @@
           <li>Raising awareness around men's mental health</li>
           <li>Breaking the stigma around asking for help</li>
           <li>Encouraging men to open up and speak out</li>
-          <li>All funds donated to selected mental health and wellbeing organisations</li>
+          <li>All funds donated to the Richmond Foundation</li>
         </ul>
       </div>
     </div>
@@ -1090,7 +1220,7 @@
       <svg class="ac-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       <h3 class="ac-title">The Community</h3>
       <div class="ac-body">
-        <p>We are a group of 10–12 students, aged 19–20. Not professional runners — just people trying to move forward for something that matters.</p>
+        <p>We are a group of friends, aged 19–20. Not professional runners — just people trying to move forward for something that matters.</p>
         <ul class="ac-list">
           <li>Join the final run on 28 June — everyone welcome</li>
           <li>5 km walk/run for all fitness levels</li>
@@ -1139,10 +1269,6 @@
 
     </ul>
 
-    <div class="awareness-note anim" style="transition-delay:.35s">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      <p>Please note: we do not use <em>committed suicide</em> — the correct and compassionate term is <em>completed suicide.</em></p>
-    </div>
 
     <span class="helplines-eyebrow anim" style="transition-delay:.4s">Helpline Information</span>
     <div class="helplines-grid anim" style="transition-delay:.45s">
@@ -1164,7 +1290,7 @@
 
     </div>
 
-    <div class="partner-block anim" style="transition-delay:.5s">
+    <a href="https://www.richmond.org.mt/" target="_blank" rel="noopener noreferrer" class="partner-block anim" style="transition-delay:.5s; text-decoration:none; cursor:pointer;">
       <div class="partner-logo">
         <img src="Temporary Screenshots/Richmond Foundation Logo.jpg" alt="Richmond Foundation" />
       </div>
@@ -1174,8 +1300,23 @@
         <div class="partner-name">Richmond Foundation</div>
         <p class="partner-desc">All funds raised go directly to the Richmond Foundation — Malta's leading mental health NGO, providing professional support, counselling, and community services to those in need.</p>
       </div>
-    </div>
+    </a>
 
+  </div>
+</section>
+
+<!-- ==============================
+     COLLABORATORS SECTION
+=============================== -->
+<section id="collaborators" style="border-top:1px solid var(--maroon-bdr); padding:clamp(3rem,5.5vw,5.5rem) 0; background-color:var(--bg2); background-image:url('Temporary Screenshots/Background design full size.png'); background-size:600px auto; background-blend-mode:multiply;">
+  <div class="sec-wrap">
+    <div class="collab-wrap anim" style="margin-top:0;">
+      <span class="collab-eyebrow">Collaborators</span>
+      <a href="https://nifsstrips.com/" target="_blank" rel="noopener noreferrer" class="collab-link" aria-label="Nif's Strips — visit nifsstrips.com">
+        <img src="Temporary Screenshots/Nifs Strips Link.png" alt="Nif's Strips" style="filter: drop-shadow(0 6px 22px rgba(0,0,0,0.5));" />
+      </a>
+      <p class="collab-code">Use Code <strong>#LEWZ</strong> at Checkout</p>
+    </div>
   </div>
 </section>
 
@@ -1239,6 +1380,9 @@
     <li><a href="#awareness">Mental Health</a></li>
     <li><a href="https://whydonate.com/fundraising/forward-for-men-richmondfoundation" target="_blank" rel="noopener noreferrer">Donate</a></li>
     <li><a href="https://www.instagram.com/lewzinmotion/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+    <li><a href="https://www.tiktok.com/@l.e.w.z" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+    <li><a href="https://www.facebook.com/profile.php?id=61590476155558" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+    <li><a href="https://linktr.ee/Lewzinmotion" target="_blank" rel="noopener noreferrer">Linktree</a></li>
   </ul>
 
   <div class="footer-legal">
@@ -1335,7 +1479,7 @@
 
   /* ===== RENDER ===== */
   function fmt(n) {
-    return n >= 10000 ? n.toLocaleString('en-IE', { maximumFractionDigits: 0 })
+    return n >= 1000 ? n.toLocaleString('en-IE', { maximumFractionDigits: 0 })
          : n % 1 !== 0 ? n.toFixed(1)
          : n.toString();
   }
@@ -1354,9 +1498,20 @@
     const km = calcKm(s.don, s.fol, s.kmO);
     const wk = calcWeek();
 
+    const donPct = (s.don / 4000) * 100;
     document.getElementById('val-don').textContent = fmt(s.don);
-    setBar('bar-don', (s.don / 4000) * 100);
-    setPct('pct-don', (s.don / 4000) * 100);
+    setBar('bar-don', donPct);
+    const pctDonEl = document.getElementById('pct-don');
+    if (pctDonEl) pctDonEl.textContent = Math.round(donPct) + '%';
+    const barDon = document.getElementById('bar-don');
+    const noteDon = document.querySelector('[data-ghost="€"] .sc-note');
+    if (s.don >= 4000) {
+      if (barDon) barDon.classList.add('exceeded');
+      if (noteDon) noteDon.innerHTML = 'Target exceeded ✓ &nbsp;+€' + fmt(s.don - 4000);
+    } else {
+      if (barDon) barDon.classList.remove('exceeded');
+      if (noteDon) noteDon.textContent = 'Target: €4,000';
+    }
 
     document.getElementById('val-km').textContent = fmt(km);
     setBar('bar-km', (km / 400) * 100);

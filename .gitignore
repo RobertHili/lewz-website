@@ -6,3 +6,6 @@ skills-lock.json
 Temporary Screenshots/
 screenshot.mjs
 ribbon-animation/
+
+# Local Netlify folder
+.netlify

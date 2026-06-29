@@ -970,6 +970,102 @@
       background: var(--gold);
       box-shadow: 0 0 10px rgba(30,107,60,.55);
     }
+
+    /* =============================================
+       THANK YOU CARD
+    ============================================= */
+    #thankyou {
+      padding: 5rem var(--site-gutter);
+      border-top: 1px solid var(--maroon-bdr);
+      background-color: var(--bg2);
+      background-image: url('Temporary Screenshots/Background design full size.png');
+      background-size: 600px auto;
+      background-blend-mode: multiply;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ty-card {
+      aspect-ratio: 9 / 16;
+      width: min(400px, 85vw);
+      background: var(--maroon3);
+      border: 1px solid rgba(201,160,74,.4);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: space-between;
+      padding: clamp(1.75rem, 5%, 2.5rem) clamp(1.25rem, 6%, 2rem);
+      position: relative; overflow: hidden;
+      text-align: center;
+    }
+    .ty-card::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(
+        -52deg, transparent, transparent 60px,
+        rgba(201,160,74,.025) 60px, rgba(201,160,74,.025) 61px
+      );
+    }
+    .ty-card::after {
+      content: '★';
+      position: absolute; font-size: 18rem; font-weight: 900;
+      color: rgba(201,160,74,.05); bottom: -4rem; right: -4rem;
+      line-height: 1; pointer-events: none;
+    }
+    .ty-top, .ty-mid, .ty-bot {
+      display: flex; flex-direction: column;
+      align-items: center; position: relative; z-index: 1;
+    }
+    .ty-top { gap: .55rem; }
+    .ty-mid { gap: .9rem; }
+    .ty-bot { gap: .65rem; }
+
+    .ty-brand {
+      font-family: 'Poppins', sans-serif;
+      font-size: .6rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(201,160,74,.65);
+    }
+    .ty-line { width: 28px; height: 1px; background: rgba(201,160,74,.35); }
+
+    .ty-heading {
+      font-size: clamp(3.8rem, 16vw, 5.5rem);
+      font-weight: 900; text-transform: uppercase;
+      letter-spacing: -.03em; line-height: .9;
+      color: #f0eae0;
+    }
+    .ty-heading em { color: var(--gold); font-style: italic; }
+
+    .ty-amount {
+      font-size: clamp(2.8rem, 11vw, 4rem);
+      font-weight: 900; letter-spacing: -.04em; line-height: 1;
+      color: var(--gold);
+    }
+    .ty-amount .ty-unit { font-size: 55%; font-weight: 700; }
+
+    .ty-raised {
+      font-family: 'Poppins', sans-serif;
+      font-size: .68rem; color: rgba(240,234,224,.5);
+      letter-spacing: .1em; text-transform: uppercase;
+    }
+    .ty-badge {
+      font-family: 'Poppins', sans-serif;
+      font-size: .7rem; font-weight: 600;
+      color: var(--gold); letter-spacing: .06em;
+      border: 1px solid rgba(201,160,74,.35);
+      padding: .38rem .9rem;
+    }
+
+    .ty-cause {
+      font-family: 'Poppins', sans-serif;
+      font-size: .68rem; color: rgba(240,234,224,.45);
+      letter-spacing: .04em; line-height: 1.65;
+    }
+    .ty-logo-wrap {
+      background: #fff; padding: .35rem .75rem;
+    }
+    .ty-logo-wrap img { height: 22px; width: auto; display: block; }
+    .ty-url {
+      font-family: 'Poppins', sans-serif;
+      font-size: .58rem; color: rgba(201,160,74,.5);
+      letter-spacing: .15em; text-transform: uppercase;
+    }
   </style>
 </head>
 <body>
@@ -1366,6 +1462,36 @@
         <img src="Temporary Screenshots/Richmond Foundation Logo.jpg" alt="Richmond Foundation" style="height:36px; width:auto; display:block;" />
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ==============================
+     THANK YOU
+=============================== -->
+<section id="thankyou">
+  <div class="ty-card anim">
+
+    <div class="ty-top">
+      <div class="ty-brand">Lewz · Forward For Men</div>
+      <div class="ty-line"></div>
+      <div class="ty-brand">1 June – 28 June 2026</div>
+    </div>
+
+    <div class="ty-mid">
+      <div class="ty-heading">THANK<br><em>YOU.</em></div>
+      <div class="ty-amount"><span class="ty-unit">€</span>5,417</div>
+      <div class="ty-raised">raised for men's mental health</div>
+      <div class="ty-badge">€4,000 target — exceeded ✓</div>
+    </div>
+
+    <div class="ty-bot">
+      <div class="ty-cause">All funds go directly to the<br>Richmond Foundation Malta</div>
+      <div class="ty-logo-wrap">
+        <img src="Temporary Screenshots/Richmond Foundation Logo.jpg" alt="Richmond Foundation" />
+      </div>
+      <div class="ty-url">lewzforwardformen.com</div>
+    </div>
+
   </div>
 </section>
 

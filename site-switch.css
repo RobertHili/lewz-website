@@ -1,0 +1,69 @@
+/* =============================================
+   SITE SWITCHER — shared across every Lewz in Motion page.
+   Each page sets --switch-accent to its own campaign colour.
+============================================= */
+:root {
+  --switch-h: 40px;
+  --switch-bg: #101114;
+  --switch-accent: #ffffff;
+}
+
+.site-switch {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 150;
+  height: var(--switch-h);
+  display: flex; align-items: stretch; justify-content: space-between;
+  gap: 1rem;
+  padding: 0 var(--site-gutter, clamp(1.25rem, 3vw, 3rem));
+  background: var(--switch-bg);
+  font-family: 'Montserrat', system-ui, sans-serif;
+}
+
+.ss-home {
+  display: flex; align-items: center; gap: .5rem;
+  color: #fff; text-decoration: none;
+  font-size: .7rem; font-weight: 900;
+  letter-spacing: .14em; text-transform: uppercase;
+  white-space: nowrap;
+}
+.ss-home svg { width: 15px; height: 15px; flex-shrink: 0; }
+.ss-home[aria-current="page"] { color: var(--switch-accent); }
+
+.ss-links {
+  display: flex; align-items: stretch; list-style: none; margin: 0; padding: 0;
+}
+.ss-links a {
+  position: relative;
+  display: flex; align-items: center;
+  height: 100%;
+  padding: 0 clamp(.6rem, 1.6vw, 1.15rem);
+  color: rgba(255,255,255,.62); text-decoration: none;
+  font-size: .72rem; font-weight: 800;
+  letter-spacing: .12em; text-transform: uppercase;
+  white-space: nowrap;
+  transition: color .18s, background-color .18s;
+}
+.ss-links a::after {
+  content: '';
+  position: absolute; left: clamp(.6rem, 1.6vw, 1.15rem); right: clamp(.6rem, 1.6vw, 1.15rem); bottom: 0;
+  height: 3px;
+  background: var(--ss-link-accent, #fff);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s cubic-bezier(.16,1,.3,1);
+}
+.ss-links a:hover { color: #fff; background-color: rgba(255,255,255,.05); }
+.ss-links a:hover::after { transform: scaleX(.35); }
+.ss-links a[aria-current="page"] { color: #fff; }
+.ss-links a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* Each campaign link underlines in its own colour */
+.ss-links a.ss-ffm { --ss-link-accent: #2A8050; }
+.ss-links a.ss-bb  { --ss-link-accent: #FCD116; }
+
+.site-switch a:focus-visible {
+  outline: 2px solid #fff; outline-offset: -4px;
+}
+
+@media (max-width: 560px) {
+  .ss-home-label { display: none; }
+  .ss-links a { font-size: .7rem; letter-spacing: .06em; padding: 0 .55rem; }
+}

@@ -4,1738 +4,322 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="7cc3ed4f843741a6" />
-  <title>Forward For Men — Lewz</title>
+  <title>Lewz in Motion</title>
+  <meta name="description" content="Lewz in Motion: charity campaigns by a group of friends from Malta. Forward For Men and Lewz Beyond Borders." />
   <link rel="icon" href="Temporary%20Screenshots/Lewz%20Logo%20no%20Background.jpg" type="image/jpeg" />
   <link rel="apple-touch-icon" href="Temporary%20Screenshots/Lewz%20Logo%20no%20Background.jpg" />
-  <meta property="og:title" content="Forward For Men — Lewz" />
-  <meta property="og:description" content="Join Lewz on his run to raise awareness for men's mental health." />
+  <meta property="og:title" content="Lewz in Motion" />
+  <meta property="og:description" content="Charity campaigns by Lewz in Motion: Forward For Men and Lewz Beyond Borders." />
   <meta property="og:image" content="Temporary%20Screenshots/Lewz%20Logo%20no%20Background.jpg" />
   <meta property="og:type" content="website" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "Lewz Forward For Men",
-    "logo": "Temporary%20Screenshots/Lewz%20Logo%20no%20Background.jpg"
+    "name": "Lewz in Motion",
+    "logo": "Temporary%20Screenshots/Lewz%20Logo%20no%20Background.jpg",
+    "sameAs": [
+      "https://www.instagram.com/lewzinmotion/",
+      "https://www.tiktok.com/@l.e.w.z",
+      "https://linktr.ee/Lewzinmotion"
+    ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;0,900;1,900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site-switch.css" />
   <style>
-    /* =============================================
-       DESIGN TOKENS
-    ============================================= */
     :root {
-      --bg:       #F5EDDA;
-      --bg2:      #EDE3CC;
-      --card:     #E6D9C0;
-      --card2:    #DDD0B0;
+      --ink:   #101114;
+      --ink2:  #50545E;
+      --paper: #FFFFFF;
+      --line:  #E3E4E8;
 
-      --gold:     #1E6B3C;
-      --gold2:    #155830;
-      --gold3:    #2A8050;
-      --gold-dim: rgba(30,107,60,.1);
-      --gold-bdr: rgba(30,107,60,.22);
+      /* Forward For Men world */
+      --ffm-bg:    #F5EDDA;
+      --ffm-green: #1E6B3C;
+      --ffm-deep:  #0F3C20;
+      --ffm-text:  #0D1F14;
+      --ffm-text2: #4A6054;
 
-      --maroon:   #0F3C20;
-      --maroon2:  #0A2A16;
-      --maroon3:  #071E10;
-      --maroon-bdr: rgba(15,60,32,.25);
-
-      --t1:       #0D1F14;
-      --t2:       #4A6054;
-      --t3:       #C4B49A;
+      /* Beyond Borders world */
+      --bb-blue: #0038A8;
+      --bb-red:  #CE1126;
+      --bb-gold: #FCD116;
 
       --site-gutter: clamp(1.25rem, 3vw, 3rem);
-      --max-w: 1200px;
+      --ease-out: cubic-bezier(.16,1,.3,1);
     }
 
-    /* =============================================
-       BASE
-    ============================================= */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
+    html { font-size: 16px; }
     body {
       font-family: 'Montserrat', system-ui, sans-serif;
-      background-color: var(--bg);
-      background-image: url('Temporary Screenshots/Background design full size.png');
-      background-size: 600px auto;
-      background-repeat: repeat;
-      background-blend-mode: multiply;
-      color: var(--t1);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      word-wrap: break-word;
+      background: var(--paper); color: var(--ink);
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
+    ::selection { background: var(--ink); color: #fff; }
+    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: var(--bg2); }
-    ::-webkit-scrollbar-thumb { background: var(--gold-bdr); }
-
-    /* =============================================
-       NAV
-    ============================================= */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 1rem;
-      padding: .875rem var(--site-gutter);
-      background: rgba(245,237,218,.93);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--gold-bdr);
-    }
-
-    .nav-brand { text-decoration: none; line-height: 1; display: flex; align-items: center; gap: .65rem; }
-
-    .nav-logo-right {
-      width: 36px; height: 36px;
-      overflow: hidden; flex-shrink: 0; position: relative; border-radius: 50%;
-    }
-    .nav-logo-right img {
-      position: absolute;
-      width: 155%; height: auto;
-      top: 46%; left: 50%;
-      transform: translate(-50%, -50%);
-    }
-    .nav-brand-top {
-      display: block;
-      font-size: 1.05rem; font-weight: 900;
-      text-transform: uppercase; letter-spacing: .1em;
-      color: var(--t1);
-    }
-    .nav-brand-top em { color: var(--gold); font-style: normal; }
-    .nav-brand-sub {
-      display: block;
-      font-family: 'Poppins', sans-serif;
-      font-size: .5rem; letter-spacing: .22em;
-      text-transform: uppercase; color: var(--t2); margin-top: 2px;
-    }
-
-    .nav-links {
-      display: flex; gap: 1.5rem; list-style: none; align-items: center;
-      margin-left: auto;
-    }
-    .nav-links a {
-      color: var(--t2); font-size: .72rem; font-weight: 700;
-      letter-spacing: .08em; text-transform: uppercase;
-      text-decoration: none; transition: color .18s;
-    }
-    .nav-links a:hover { color: var(--gold); }
-    .nav-ig {
-      display: flex; align-items: center;
-      color: var(--t2); transition: color .18s;
-    }
-    .nav-ig:hover { color: var(--gold); }
-    .nav-ig svg { display: block; }
-    .nav-donate {
-      background: var(--gold) !important; color: var(--bg) !important;
-      padding: .48rem 1.1rem; transition: background .18s, transform .18s !important;
-    }
-    .nav-donate:hover { background: var(--gold2) !important; transform: translateY(-1px); }
-
-    @media (max-width: 600px) {
-      .nav-links li:not(:last-child) { display: none; }
-    }
-
-    /* =============================================
-       HERO
-    ============================================= */
-    #hero {
-      min-height: 100svh;
-      display: flex; flex-direction: column; justify-content: center;
-      padding: 7rem var(--site-gutter) 5rem;
-      position: relative; overflow: hidden;
-    }
-
-    /* Diagonal texture lines */
-    #hero::before {
-      content: '';
-      position: absolute; inset: 0; pointer-events: none;
-      background: repeating-linear-gradient(
-        -52deg, transparent, transparent 80px,
-        rgba(201,160,74,.018) 80px, rgba(201,160,74,.018) 81px
-      );
-    }
-
-    /* Left gold accent bar */
-    #hero::after {
-      content: '';
-      position: absolute; left: 0; top: 12%; bottom: 12%;
-      width: 3px;
-      background: linear-gradient(to bottom, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
-    }
-
-    .hero-inner {
-      max-width: 860px;
-      padding-left: 1.75rem;
-      position: relative; z-index: 1;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex; align-items: center; gap: .7rem;
-      font-family: 'Poppins', sans-serif;
-      font-size: .68rem; font-weight: 600;
-      letter-spacing: .22em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 1.6rem;
-    }
-    .hero-eyebrow span {
-      display: block; width: 28px; height: 1px; background: var(--gold);
-    }
-
-    .hero-h1 {
-      font-size: clamp(3.2rem, 9vw, 7rem);
-      font-weight: 900; text-transform: uppercase;
-      letter-spacing: -.025em; line-height: .98;
-      margin-bottom: 1.6rem;
-    }
-    .hero-h1 .hl {
-      color: var(--gold);
-      font-style: italic;
-    }
-
-    .hero-quote {
-      padding-left: 1.1rem;
-      border-left: 2px solid var(--gold-bdr);
-      margin-bottom: .35rem;
-    }
-    .hero-quote p {
-      font-family: 'Poppins', sans-serif;
-      font-size: clamp(.82rem, 1.5vw, .95rem);
-      font-style: italic; color: var(--t2); line-height: 1.75;
-      letter-spacing: 0;
-    }
-    .hero-quote-attr {
-      padding-left: 1.1rem;
-      font-family: 'Poppins', sans-serif;
-      font-size: .64rem; letter-spacing: .12em;
-      text-transform: uppercase; color: var(--t3);
-      margin-bottom: 2rem;
-    }
-
-    .hero-dates {
-      display: inline-flex; align-items: center; gap: .65rem;
-      font-family: 'Poppins', sans-serif;
-      font-size: .75rem; font-weight: 600;
-      color: var(--gold); letter-spacing: .06em;
-      margin-bottom: 1.4rem;
-    }
-    .hero-dates::before {
-      content: ''; display: block; width: 18px; height: 1px; background: var(--gold);
-    }
-
-    .hero-desc {
-      font-size: clamp(.85rem, 1.6vw, 1rem);
-      color: var(--t2); line-height: 1.78; letter-spacing: -.01em;
-      max-width: 520px; font-weight: 400; margin-bottom: 2.75rem;
-    }
-    .hero-desc strong { color: var(--gold); font-weight: 700; }
-
-    .hero-cta {
-      display: inline-block;
-      background: var(--gold); color: var(--bg);
-      padding: .95rem 2.5rem;
-      font-weight: 800; font-size: .8rem;
-      letter-spacing: .12em; text-transform: uppercase;
-      text-decoration: none;
-      border: none; cursor: pointer;
-      transition: background .2s, transform .2s;
-    }
-    .hero-cta:hover { background: var(--gold2); transform: translateY(-2px); }
-
-    .hero-scroll {
-      position: absolute; bottom: 2.25rem;
-      left: calc(var(--site-gutter) + 1.75rem);
-      display: flex; flex-direction: column;
-      align-items: center; gap: .45rem;
-      color: var(--t3);
-      font-family: 'Poppins', sans-serif;
-      font-size: .6rem; letter-spacing: .18em; text-transform: uppercase;
-      animation: sink 2.5s ease-in-out infinite;
-    }
-    @keyframes sink {
-      0%,100% { transform: translateY(0); }
-      50%      { transform: translateY(7px); }
-    }
-    .hero-scroll svg { width: 18px; height: 18px; }
-
-    /* =============================================
-       MARQUEE STRIP
-    ============================================= */
-    .marquee-strip {
-      background: var(--maroon);
-      padding: 1rem 0; overflow: hidden;
-      border-top: 1px solid rgba(201,160,74,.25);
-      border-bottom: 1px solid rgba(201,160,74,.25);
-    }
-    .marquee-track {
-      display: flex; gap: 0; white-space: nowrap;
-      animation: ticker 22s linear infinite;
-    }
-    .marquee-track .item {
-      display: inline-flex; align-items: center; gap: 2rem;
-      padding: 0 2rem;
-      font-size: .75rem; font-weight: 800;
-      text-transform: uppercase; letter-spacing: .12em;
-      color: rgba(240,234,224,.5);
-      flex-shrink: 0;
-    }
-    .marquee-track .item em {
-      color: rgba(240,234,224,.9); font-style: normal;
-    }
-    .marquee-track .dot {
-      width: 4px; height: 4px; border-radius: 50%;
-      background: rgba(201,160,74,.6); flex-shrink: 0;
-    }
-    @keyframes ticker {
-      0%   { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* =============================================
-       SHARED SECTION STYLES
-    ============================================= */
-    .sec-wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--site-gutter); }
-
-    .sec-head { margin-bottom: 3rem; }
-    .sec-eyebrow {
-      display: block;
-      font-family: 'Poppins', sans-serif;
-      font-size: .68rem; font-weight: 600;
-      letter-spacing: .22em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: .65rem;
-    }
-    .sec-title {
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      font-weight: 900; text-transform: uppercase;
-      letter-spacing: -.025em; line-height: 1.05;
-    }
-    .sec-sub {
-      color: var(--t2); margin-top: .7rem;
-      font-size: clamp(.85rem, 1.5vw, .95rem);
-      font-weight: 400; letter-spacing: -.01em; line-height: 1.65;
-    }
-
-    /* =============================================
-       STATS
-    ============================================= */
-    #stats {
-      background-color: var(--bg2);
-      background-image: url('Temporary Screenshots/Background design full size.png');
-      background-size: 600px auto;
-      background-blend-mode: multiply;
-      border-top: 1px solid var(--maroon-bdr);
-      padding: 5.5rem 0;
-    }
-
-    .stats-grid {
-      display: grid; gap: 1px;
-      background: var(--maroon-bdr);
-      border: 1px solid var(--maroon-bdr);
+    /* ===== INTRO ===== */
+    .intro {
+      padding: calc(var(--switch-h) + clamp(3.5rem, 9vw, 7rem)) var(--site-gutter) clamp(2.5rem, 5vw, 4rem);
+      max-width: 1280px; margin: 0 auto;
+      display: grid; gap: 1.5rem 4rem; align-items: end;
       grid-template-columns: 1fr;
     }
-    @media (min-width: 580px)  { .stats-grid { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 900px)  { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
-
-    .stat-cell {
-      background-color: var(--card);
-      background-image: url('Temporary Screenshots/Background design full size.png');
-      background-size: 600px auto;
-      background-blend-mode: multiply;
-      padding: 2rem 1.75rem;
-      position: relative; overflow: hidden;
-      transition: background .22s;
-    }
-    .stat-cell:hover { background: var(--card2); }
-    /* Ghost watermark label */
-    .stat-cell::after {
-      content: attr(data-ghost);
-      position: absolute; bottom: .5rem; right: .75rem;
-      font-size: 5rem; font-weight: 900; text-transform: uppercase;
-      letter-spacing: -.05em; line-height: 1;
-      color: rgba(201,160,74,.04); pointer-events: none;
-    }
-
-    .sc-icon { width: 20px; height: 20px; margin-bottom: .9rem; display: block; color: var(--gold); flex-shrink: 0; }
-    .sc-label {
-      font-family: 'Poppins', sans-serif;
-      font-size: .62rem; font-weight: 600;
-      letter-spacing: .16em; text-transform: uppercase;
-      color: var(--t2); margin-bottom: .4rem;
-    }
-    .sc-num {
-      font-size: clamp(2rem, 4.5vw, 3.2rem);
-      font-weight: 900; letter-spacing: -.04em; line-height: 1;
-      color: var(--t1); margin-bottom: .2rem;
-    }
-    .sc-num .unit { font-size: 1rem; font-weight: 700; color: var(--gold); }
-    .sc-note {
-      font-size: .7rem; color: var(--t3);
-      letter-spacing: -.01em; margin-bottom: .9rem;
-      min-height: 1em;
-    }
-    .sc-bar-wrap { height: 3px; background: rgba(255,255,255,.04); }
-    .sc-bar {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, var(--maroon), var(--gold));
-      transition: width 1.8s cubic-bezier(.16,1,.3,1);
-    }
-    .sc-bar-meta {
-      display: flex; justify-content: space-between;
-      font-family: 'Poppins', sans-serif;
-      font-size: .6rem; color: var(--t3); margin-top: .35rem;
-    }
-
-    .w-pips { display: flex; gap: .45rem; margin-bottom: .9rem; }
-    .w-pip {
-      width: 9px; height: 9px; border-radius: 50%;
-      background: rgba(255,255,255,.05);
-      border: 1px solid rgba(201,160,74,.2);
-      transition: background .3s, box-shadow .3s;
-    }
-    .w-pip.on { background: var(--gold); box-shadow: 0 0 8px rgba(201,160,74,.5); }
-
-    /* =============================================
-       ABOUT — 3-CELL MISSION GRID (ManUp style)
-    ============================================= */
-    #about {
-      border-top: 1px solid var(--maroon-bdr);
-    }
-
-    .about-grid {
-      display: grid; gap: 1px;
-      background: var(--maroon-bdr);
-      grid-template-columns: 1fr;
-    }
-    @media (min-width: 640px)  { .about-grid { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 1000px) { .about-grid { grid-template-columns: repeat(3, 1fr); } }
-
-    .about-cell {
-      background-color: var(--card);
-      background-image: url('Temporary Screenshots/Background design full size.png');
-      background-size: 600px auto;
-      background-blend-mode: multiply;
-      padding: 3rem 2.5rem;
-      position: relative; overflow: hidden;
-      min-height: 300px;
-      display: flex; flex-direction: column; justify-content: flex-end;
-      transition: background .22s;
-    }
-    .about-cell:hover { background: var(--card2); }
-    .about-cell:hover .ac-icon { transform: scale(1.1) rotate(-4deg); }
-
-    /* Ghost number */
-    .about-cell::before {
-      content: attr(data-num);
-      position: absolute; top: 1.5rem; right: 1.5rem;
-      font-size: 7rem; font-weight: 900;
-      color: rgba(201,160,74,.05); line-height: 1;
-      pointer-events: none; letter-spacing: -.05em;
-    }
-
-    .ac-icon {
-      width: 32px; height: 32px; margin-bottom: 1.25rem;
-      display: block; transition: transform .25s; color: var(--gold);
-    }
-    .ac-title {
-      font-size: 1.35rem; font-weight: 900;
-      text-transform: uppercase; letter-spacing: -.01em;
-      line-height: 1.1; margin-bottom: .75rem;
-    }
-    .ac-body {
-      color: var(--t2); font-size: .88rem;
-      line-height: 1.7; letter-spacing: -.01em; font-weight: 400;
-    }
-    .ac-body p { margin-bottom: .5rem; }
-    .ac-list { list-style: none; margin-top: .4rem; }
-    .ac-list li {
-      position: relative; padding-left: 1.2rem;
-      padding-bottom: .25rem; padding-top: .25rem;
-    }
-    .ac-list li::before {
-      content: '—'; position: absolute; left: 0;
-      color: var(--gold); font-weight: 700;
-    }
-
-    /* =============================================
-       CTA SECTION (ManUp "Free Therapy" style)
-    ============================================= */
-    #cta {
-      padding: 7rem var(--site-gutter);
-      background-color: var(--bg2);
-      background-image: url('Temporary Screenshots/Background design full size.png');
-      background-size: 600px auto;
-      background-blend-mode: multiply;
-      border-top: 1px solid var(--maroon-bdr);
-    }
-    .cta-inner { max-width: 860px; }
-
-    .cta-h2 {
-      font-size: clamp(2.4rem, 7vw, 5.5rem);
+    @media (min-width: 900px) { .intro { grid-template-columns: 1.3fr 1fr; } }
+    .intro h1 {
+      font-size: clamp(3.4rem, 11vw, 6rem);
       font-weight: 900; text-transform: uppercase;
-      letter-spacing: -.03em; line-height: .97;
-      margin-bottom: 1.5rem;
+      line-height: .9; letter-spacing: -.035em;
     }
-    .cta-h2 em { color: var(--gold); font-style: italic; }
-    .cta-h2 .block { display: block; }
+    .intro h1 span { display: block; }
+    .intro h1 .in { font-style: italic; font-weight: 800; letter-spacing: -.02em; }
+    .intro p {
+      font-size: clamp(1rem, 1.7vw, 1.15rem); line-height: 1.7; color: var(--ink2); max-width: 30rem;
+    }
+    .intro p strong { color: var(--ink); }
 
-    .cta-body {
-      color: var(--t2); font-size: clamp(.85rem, 1.5vw, 1rem);
-      line-height: 1.8; letter-spacing: -.01em; font-weight: 400;
-      max-width: 530px; margin-bottom: 1.75rem;
-    }
-    .cta-body strong { color: var(--gold); font-weight: 700; }
-
-    .breakdown {
-      display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2.5rem;
-    }
-    .bc {
-      background: var(--card); border: 1px solid var(--gold-bdr);
-      padding: .5rem 1rem;
-      font-size: .75rem; font-weight: 800;
-      text-transform: uppercase; letter-spacing: .08em;
-    }
-    .bc em { color: var(--gold); font-style: normal; }
-
-    /* =============================================
-       FOOTER
-    ============================================= */
-    footer {
-      padding: 3rem var(--site-gutter);
-      border-top: 1px solid var(--maroon-bdr);
+    /* ===== CAMPAIGN PANELS ===== */
+    .campaigns {
       display: grid; grid-template-columns: 1fr;
-      gap: 2rem;
+      padding: 0 var(--site-gutter) clamp(2.5rem, 5vw, 4rem);
+      max-width: 1280px; margin: 0 auto; gap: clamp(1rem, 2vw, 1.5rem);
     }
-    @media (min-width: 640px) {
-      footer { grid-template-columns: 1fr auto; align-items: start; }
-    }
+    @media (min-width: 860px) { .campaigns { grid-template-columns: 1fr 1fr; } }
 
-    .footer-right { display: flex; flex-direction: column; align-items: flex-end; gap: .75rem; }
-    .footer-logo-right {
-      width: 56px; height: 56px;
-      overflow: hidden; flex-shrink: 0; position: relative;
+    .panel {
+      position: relative; overflow: hidden;
+      min-height: clamp(420px, 62vh, 600px);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: clamp(1.75rem, 3.5vw, 2.75rem);
+      text-decoration: none;
+      transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out);
     }
-    .footer-logo-right img {
-      position: absolute;
-      width: 210%; height: auto;
-      top: 50%; left: 50%;
+    .panel:hover { transform: translateY(-3px); box-shadow: 0 30px 50px -28px rgba(0,0,0,.45); }
+
+    .panel-status {
+      align-self: flex-start;
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .8rem; font-weight: 700; letter-spacing: .01em;
+      padding: .4rem .75rem; position: relative; z-index: 1;
+    }
+    .panel-status svg { width: 14px; height: 14px; }
+
+    .panel-body { position: relative; z-index: 1; }
+    .panel-title {
+      font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 900; text-transform: uppercase;
+      line-height: .92; letter-spacing: -.03em; margin-bottom: 1rem;
+    }
+    .panel-title em { font-style: italic; }
+    .panel-desc {
+      font-family: 'Poppins', sans-serif; font-size: 1rem; line-height: 1.65;
+      max-width: 26rem; margin-bottom: 1.75rem;
+    }
+    .panel-go {
+      display: inline-flex; align-items: center; gap: .7rem;
+      font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+      padding: 1rem 1.6rem;
+      transition: gap .3s var(--ease-out), background-color .2s;
+    }
+    .panel-go svg { width: 18px; height: 18px; }
+    .panel:hover .panel-go { gap: 1.1rem; }
+
+    /* Forward For Men panel */
+    .panel-ffm {
+      background-color: var(--ffm-bg);
+      background-image: url('Temporary Screenshots/Background design full size.png');
+      background-size: 600px auto; background-blend-mode: multiply;
+      color: var(--ffm-text);
+      border: 1px solid rgba(15,60,32,.2);
+    }
+    .panel-ffm .panel-status { background: var(--ffm-deep); color: #F5EDDA; }
+    .panel-ffm .panel-title em { color: var(--ffm-green); }
+    .panel-ffm .panel-desc { color: var(--ffm-text2); }
+    .panel-ffm .panel-desc strong { color: var(--ffm-green); }
+    .panel-ffm .panel-go { background: var(--ffm-green); color: #F5EDDA; }
+    .panel-ffm:hover .panel-go { background: var(--ffm-deep); }
+    .ffm-figure {
+      position: absolute; right: clamp(1.25rem, 3vw, 2.5rem); top: clamp(1.5rem, 3vw, 2.5rem);
+      text-align: right; z-index: 1;
+    }
+    .ffm-figure b {
+      display: block; font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 900; letter-spacing: -.04em; line-height: 1;
+      color: var(--ffm-deep); font-variant-numeric: tabular-nums;
+    }
+    .ffm-figure span { font-family: 'Poppins', sans-serif; font-size: .78rem; color: var(--ffm-text2); }
+
+    /* Beyond Borders panel: blue over red, white hoist triangle, gold sun */
+    .panel-bb { color: #fff; background: var(--bb-blue); }
+    .panel-bb::before {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: var(--bb-red);
+    }
+    .panel-bb::after {
+      content: ''; position: absolute; inset: 0; background: #fff;
+      clip-path: polygon(0 0, 34% 50%, 0 100%);
+      transition: clip-path .6s var(--ease-out);
+    }
+    .panel-bb:hover::after { clip-path: polygon(0 0, 40% 50%, 0 100%); }
+    .bb-sun {
+      position: absolute; z-index: 1;
+      width: 18%; aspect-ratio: 1; left: 11.5%; top: 50%;
       transform: translate(-50%, -50%);
+      transition: left .6s var(--ease-out);
     }
-    .fb-name {
-      font-size: 1rem; font-weight: 900;
-      text-transform: uppercase; letter-spacing: .12em;
-      margin-bottom: .25rem;
+    .panel-bb:hover .bb-sun { left: 13.5%; }
+    .bb-sun .rays { transform-origin: 50px 50px; animation: turn 90s linear infinite; }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    .panel-bb .panel-status { background: var(--bb-gold); color: #001A52; }
+    .panel-bb .panel-body { padding-left: clamp(0px, 34%, 9rem); }
+    /* Phones: the hoist triangle moves to the top, as when the flag hangs vertically */
+    @media (max-width: 620px) {
+      .panel-bb .panel-body { padding-left: 0; }
+      .panel-bb::after, .panel-bb:hover::after { clip-path: polygon(0 0, 100% 0, 50% 30%); }
+      .bb-sun, .panel-bb:hover .bb-sun { width: 64px; left: 50%; top: 11%; }
+      .panel-bb .panel-status { align-self: center; margin-top: 23%; }
+      .panel-ffm .ffm-figure { position: static; text-align: left; margin-top: 1rem; }
+      .panel-ffm { justify-content: flex-start; }
+      .panel-ffm .panel-body { margin-top: auto; padding-top: 2rem; }
     }
-    .fb-name em { color: var(--gold); font-style: normal; }
-    .fb-sub {
-      font-family: 'Poppins', sans-serif;
-      font-size: .65rem; color: var(--t2);
-      letter-spacing: .1em; text-transform: uppercase;
-    }
+    .panel-bb .panel-title em { color: var(--bb-gold); }
+    .panel-bb .panel-desc { color: rgba(255,255,255,.88); }
+    .panel-bb .panel-go { background: var(--bb-gold); color: #001A52; }
+    .panel-bb:hover .panel-go { background: #fff; }
 
-    .footer-links {
-      display: flex; flex-wrap: wrap;
-      gap: .4rem 1.4rem; list-style: none;
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2rem var(--site-gutter) 2.5rem;
+      display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between;
+      max-width: 1280px; margin: 0 auto;
     }
-    .footer-links a {
-      color: var(--t2); font-size: .72rem; font-weight: 700;
-      letter-spacing: .08em; text-transform: uppercase;
-      text-decoration: none; transition: color .18s;
+    .socials { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; }
+    .socials a {
+      color: var(--ink2); font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; text-decoration: none; transition: color .18s;
     }
-    .footer-links a:hover { color: var(--gold); }
+    .socials a:hover { color: var(--ink); }
+    .foot-note { font-family: 'Poppins', sans-serif; font-size: .8rem; color: var(--ink2); }
 
-    .footer-legal {
-      font-family: 'Poppins', sans-serif;
-      font-size: .65rem; color: var(--t3); line-height: 1.75;
+    /* ===== ENTRANCE ===== */
+    .js .intro > *, .js .panel { opacity: 0; transform: translateY(20px); }
+    .ready .intro > *, .ready .panel {
+      opacity: 1; transform: none;
+      transition: opacity .8s ease, transform .9s var(--ease-out);
     }
-    @media (min-width: 640px) { .footer-legal { text-align: right; } }
+    .ready .intro > *:nth-child(2) { transition-delay: .08s; }
+    .ready .panel:nth-child(1) { transition-delay: .18s; }
+    .ready .panel:nth-child(2) { transition-delay: .3s; }
+    .ready .panel:hover { transition-delay: 0s; transition-duration: .45s; }
 
-    /* =============================================
-       ADMIN BUTTON
-    ============================================= */
-    #admin-btn {
-      position: fixed; bottom: 1.5rem; right: 1.5rem;
-      width: 38px; height: 38px;
-      background: var(--card); border: 1px solid var(--gold-bdr);
-      color: var(--t3); font-size: .95rem;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; z-index: 200;
-      transition: all .2s; opacity: .18;
-    }
-    #admin-btn:hover { opacity: 1; color: var(--gold); border-color: var(--gold); }
-
-    /* =============================================
-       ADMIN PANEL
-    ============================================= */
-    #admin-panel {
-      position: fixed; bottom: 5rem; right: 1.5rem;
-      width: min(360px, calc(100vw - 3rem));
-      background: var(--card2); border: 1px solid rgba(201,160,74,.35);
-      padding: 1.4rem; z-index: 200;
-      box-shadow: 0 24px 60px rgba(0,0,0,.65);
-      transform: translateY(10px) scale(.98);
-      opacity: 0; pointer-events: none;
-      transition: all .26s cubic-bezier(.34,1.4,.64,1);
-    }
-    #admin-panel.open { transform: translateY(0) scale(1); opacity: 1; pointer-events: all; }
-
-    .ap-head {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 1rem; padding-bottom: .8rem;
-      border-bottom: 1px solid var(--gold-bdr);
-    }
-    .ap-head h3 {
-      font-size: .65rem; font-weight: 900;
-      text-transform: uppercase; letter-spacing: .18em; color: var(--gold);
-    }
-    .ap-x { background: none; border: none; color: var(--t2); cursor: pointer; font-size: 1rem; line-height: 1; }
-    .ap-x:hover { color: var(--t1); }
-
-    .ap-field { margin-bottom: .85rem; }
-    .ap-field label {
-      display: block; font-size: .62rem; font-weight: 800;
-      text-transform: uppercase; letter-spacing: .14em;
-      color: var(--t2); margin-bottom: .32rem;
-    }
-    .ap-field input {
-      width: 100%; background: rgba(255,255,255,.04);
-      border: 1px solid var(--gold-bdr);
-      padding: .58rem .85rem; color: var(--t1);
-      font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 700;
-      outline: none; transition: border-color .18s;
-    }
-    .ap-field input:focus { border-color: var(--gold); }
-    .ap-hint {
-      font-family: 'Poppins', sans-serif;
-      font-size: .6rem; color: var(--t3); margin-top: .28rem;
-    }
-
-    .ap-save {
-      width: 100%; background: var(--gold); color: var(--bg);
-      border: none; padding: .72rem;
-      font-family: 'Montserrat', sans-serif; font-size: .78rem; font-weight: 900;
-      text-transform: uppercase; letter-spacing: .12em;
-      cursor: pointer; transition: background .18s; margin-top: .25rem;
-    }
-    .ap-save:hover { background: var(--gold2); }
-    .ap-foot {
-      font-family: 'Poppins', sans-serif;
-      font-size: .6rem; color: var(--t3); text-align: center; margin-top: .6rem;
-    }
-
-    /* =============================================
-       TOAST
-    ============================================= */
-    #toast {
-      position: fixed; bottom: 7.5rem; left: 50%;
-      transform: translateX(-50%) translateY(8px);
-      background: var(--card); border: 1px solid rgba(201,160,74,.35);
-      color: var(--gold); padding: .5rem 1.3rem;
-      font-size: .72rem; font-weight: 900;
-      text-transform: uppercase; letter-spacing: .12em;
-      opacity: 0; pointer-events: none;
-      transition: all .26s; z-index: 300; white-space: nowrap;
-    }
-    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-
-    /* =============================================
-       AWARENESS SECTION
-    ============================================= */
-    #awareness {
-      border-top: 1px solid var(--maroon-bdr);
-      padding: 5.5rem 0;
-      background-color: var(--bg2);
-      background-image: url('Temporary Screenshots/Background design full size.png');
-      background-size: 600px auto;
-      background-blend-mode: multiply;
-    }
-
-    .awareness-facts {
-      list-style: none;
-      display: grid;
-      gap: 1px;
-      background: var(--maroon-bdr);
-      border: 1px solid var(--maroon-bdr);
-      margin-bottom: 2rem;
-    }
-
-    .af-item {
-      background-color: var(--card);
-      background-image: url('Temporary Screenshots/Background design full size.png');
-      background-size: 600px auto;
-      background-blend-mode: multiply;
-      display: flex; gap: 1.25rem; align-items: flex-start;
-      padding: 1.5rem 1.75rem;
-      border-left: 3px solid var(--gold);
-      transition: background .22s;
-    }
-    .af-item:hover { background-color: var(--card2); }
-
-    .af-num {
-      font-size: 1.6rem; font-weight: 900; line-height: 1;
-      color: rgba(30,107,60,.15); flex-shrink: 0;
-      padding-top: .15rem; min-width: 1.8rem;
-      letter-spacing: -.04em;
-    }
-
-    .af-text {
-      font-size: clamp(.85rem, 1.5vw, .97rem);
-      color: var(--t2); line-height: 1.78;
-      letter-spacing: -.01em; font-weight: 400;
-    }
-    .af-text strong { color: var(--gold); font-weight: 700; }
-
-    .awareness-note {
-      background: var(--maroon);
-      color: rgba(240,234,224,.8);
-      padding: 1.1rem 1.75rem;
-      border-left: 3px solid var(--gold);
-      margin-bottom: 2.5rem;
-      display: flex; align-items: flex-start; gap: .85rem;
-    }
-    .awareness-note svg { flex-shrink: 0; margin-top: .15rem; color: var(--gold); }
-    .awareness-note p {
-      font-family: 'Poppins', sans-serif;
-      font-size: .82rem; line-height: 1.7;
-    }
-    .awareness-note em { color: #7ecfa0; font-style: italic; }
-
-    .helplines-eyebrow {
-      display: block;
-      font-family: 'Poppins', sans-serif;
-      font-size: .68rem; font-weight: 600;
-      letter-spacing: .22em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 1.1rem;
-    }
-
-    .helplines-grid {
-      display: grid; gap: 1px;
-      background: var(--maroon-bdr);
-      border: 1px solid var(--maroon-bdr);
-      grid-template-columns: 1fr;
-    }
-    @media (min-width: 580px) { .helplines-grid { grid-template-columns: 1fr 1fr; } }
-
-    .helpline-card {
-      background-color: var(--maroon);
-      background-image: url('Temporary Screenshots/Background design full size.png');
-      background-size: 600px auto;
-      background-blend-mode: soft-light;
-      padding: 1.75rem 2rem;
-      position: relative; overflow: hidden;
-    }
-    .helpline-card::after {
-      content: attr(data-ghost);
-      position: absolute; bottom: .4rem; right: .85rem;
-      font-size: 4rem; font-weight: 900;
-      color: rgba(255,255,255,.04); pointer-events: none;
-      letter-spacing: -.05em; line-height: 1;
-    }
-    .hc-label {
-      font-family: 'Poppins', sans-serif;
-      font-size: .62rem; font-weight: 600;
-      letter-spacing: .16em; text-transform: uppercase;
-      color: rgba(201,160,74,.7); margin-bottom: .5rem;
-    }
-    .hc-num {
-      font-size: clamp(2.2rem, 5vw, 3.2rem);
-      font-weight: 900; letter-spacing: -.04em; line-height: 1;
-      color: #f0eae0; margin-bottom: .4rem;
-    }
-    .hc-hours {
-      font-family: 'Poppins', sans-serif;
-      font-size: .72rem; color: rgba(240,234,224,.5);
-      line-height: 1.65;
-    }
-
-    .partner-block {
-      margin-top: 2.5rem;
-      border: 1px solid var(--gold-bdr);
-      background: #fff;
-      display: flex; flex-wrap: wrap;
-      align-items: center; gap: 2rem;
-      padding: 2rem 2.5rem;
-    }
-    .partner-logo {
-      flex-shrink: 0;
-      max-width: 220px; width: 100%;
-    }
-    .partner-logo img {
-      width: 100%; height: auto; display: block;
-    }
-    .partner-divider {
-      width: 1px; height: 70px;
-      background: var(--gold-bdr); flex-shrink: 0;
-    }
-    @media (max-width: 639px) { .partner-divider { display: none; } }
-    .partner-eyebrow {
-      font-family: 'Poppins', sans-serif;
-      font-size: .62rem; font-weight: 600;
-      letter-spacing: .2em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: .4rem;
-      display: block;
-    }
-    .partner-name {
-      font-size: 1.15rem; font-weight: 900;
-      text-transform: uppercase; letter-spacing: -.01em;
-      color: var(--t1); line-height: 1.2; margin-bottom: .5rem;
-    }
-    .partner-desc {
-      font-family: 'Poppins', sans-serif;
-      font-size: .78rem; color: var(--t2);
-      line-height: 1.7; max-width: 420px;
-    }
-
-    /* =============================================
-       SCROLL ANIMATIONS
-    ============================================= */
-    .anim {
-      opacity: 0; transform: translateY(30px);
-      transition: opacity .7s ease, transform .7s ease;
-    }
-    .anim.in { opacity: 1; transform: translateY(0); }
-
-    /* Hero elements fade in on page load, not on scroll */
-    .hero-anim {
-      opacity: 0; transform: translateY(22px);
-      transition: opacity .7s ease, transform .7s ease;
-    }
-    .hero-anim.in { opacity: 1; transform: translateY(0); }
-
-    .hero-inner { position: relative; z-index: 1; }
-
-    /* =============================================
-       CENTERED LAYOUT
-    ============================================= */
-    /* Hero */
-    .hero-inner {
-      text-align: center;
-      margin: 0 auto;
-      padding-left: 0;
-    }
-    #hero::after { display: none; }
-    .hero-eyebrow { justify-content: center; }
-    .hero-dates { justify-content: center; }
-    .hero-dates::before { display: none; }
-    .hero-quote { border-left: none; padding-left: 0; text-align: center; }
-    .hero-quote-attr { padding-left: 0; text-align: center; }
-    .hero-desc { margin-left: auto; margin-right: auto; }
-    .hero-cta { display: block; width: fit-content; margin: 0 auto; }
-    .hero-scroll { left: 50%; transform: translateX(-50%); }
-    @keyframes sink {
-      0%,100% { transform: translateX(-50%) translateY(0); }
-      50%      { transform: translateX(-50%) translateY(7px); }
-    }
-
-    /* Section headers */
-    .sec-head { text-align: center; }
-    .sec-sub { margin-left: auto; margin-right: auto; }
-
-    /* Stats */
-    .stat-cell { text-align: center; align-items: center; display: flex; flex-direction: column; }
-    .sc-bar-meta { justify-content: center; gap: 1rem; }
-
-    /* About cells */
-    .about-cell { align-items: center; text-align: center; }
-    .ac-list { text-align: left; display: inline-block; }
-
-    /* CTA */
-    .cta-inner { text-align: center; }
-    .cta-body { margin-left: auto; margin-right: auto; }
-    .breakdown { justify-content: center; }
-
-    /* Awareness */
-    .af-item { flex-direction: column; align-items: center; text-align: center; }
-    .af-num { min-width: unset; }
-    .awareness-note { justify-content: center; text-align: center; }
-    .partner-block { justify-content: center; text-align: center; flex-direction: column; align-items: center; }
-    .partner-divider { width: 60px; height: 1px; }
-    .partner-desc { margin: 0 auto; }
-    .helpline-card { text-align: center; }
-    .helplines-eyebrow { text-align: center; }
-
-    /* CTA */
-    .cta-inner { margin: 0 auto; }
-
-    /* Footer */
-    footer { justify-items: center; text-align: center; grid-template-columns: 1fr !important; }
-    .footer-links { justify-content: center; }
-    .footer-legal { text-align: center !important; }
-    .footer-right { align-items: center; }
-
-    /* Nav stays as-is */
-    nav { text-align: left; }
-
-    /* Hero partnership badge */
-    .hero-partner {
-      display: inline-flex; align-items: center; gap: 1rem;
-      margin-bottom: 1.75rem;
-      padding: .6rem 1.25rem .6rem .75rem;
-      border: 1px solid var(--gold-bdr);
-      background: rgba(255,255,255,.55);
-      backdrop-filter: blur(6px);
-    }
-    .hero-partner-lewz {
-      font-size: 1.05rem; font-weight: 900;
-      text-transform: uppercase; letter-spacing: .12em;
-      color: var(--t1);
-    }
-    .hero-partner-lewz em { color: var(--gold); font-style: normal; }
-    .hero-partner-x {
-      font-size: .85rem; font-weight: 700;
-      color: var(--t3); letter-spacing: 0;
-    }
-    .hero-partner-logo {
-      height: 38px; width: auto; display: block;
-    }
-
-    /* =============================================
-       COLLABORATORS
-    ============================================= */
-    .collab-wrap {
-      margin-top: 2.5rem;
-      display: flex; flex-direction: column;
-      align-items: center; gap: 1rem;
-    }
-    .collab-eyebrow {
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      font-weight: 900; text-transform: uppercase;
-      letter-spacing: -.025em; line-height: 1.05;
-      color: var(--gold);
-    }
-    .collab-link {
-      display: block;
-      overflow: hidden;
-      transition: opacity .2s, transform .2s;
-    }
-    .collab-link:hover { opacity: .85; transform: translateY(-2px); }
-    .collab-link img {
-      display: block; width: min(420px, 85vw); height: auto;
-    }
-    .collab-code {
-      font-size: clamp(1rem, 3.5vw, 1.35rem); font-weight: 900;
-      text-transform: uppercase; letter-spacing: -.01em;
-      line-height: 1.3; color: var(--t1);
-      text-align: center; margin-top: -.4rem;
-    }
-    .collab-code strong {
-      color: var(--gold);
-      font-size: clamp(1.1rem, 4.5vw, 1.6rem); letter-spacing: .04em;
-    }
-
-    /* =============================================
-       HERO ACHIEVEMENT BLOCK
-    ============================================= */
-    .hero-achievement {
-      margin-top: 2.75rem;
-      padding: 1.75rem 2.5rem;
-      background: var(--maroon);
-      border: 1px solid rgba(201,160,74,.45);
-      display: inline-flex; flex-direction: column;
-      align-items: center; gap: .6rem;
-      position: relative; overflow: hidden;
-    }
-    .hero-achievement::before {
-      content: '★';
-      position: absolute; font-size: 9rem; font-weight: 900;
-      color: rgba(201,160,74,.06); right: -1rem; bottom: -2.5rem;
-      line-height: 1; pointer-events: none;
-    }
-    .ha-badge {
-      display: inline-flex; align-items: center; gap: .55rem;
-      font-family: 'Poppins', sans-serif;
-      font-size: .65rem; font-weight: 700;
-      letter-spacing: .22em; text-transform: uppercase;
-      color: var(--gold);
-    }
-    .ha-badge svg { width: 14px; height: 14px; flex-shrink: 0; }
-    .ha-amount {
-      font-size: clamp(2.8rem, 8vw, 4.5rem);
-      font-weight: 900; letter-spacing: -.04em; line-height: 1;
-      color: #f0eae0;
-    }
-    .ha-amount .ha-unit { font-size: 55%; color: var(--gold); font-weight: 700; }
-    .ha-sub {
-      font-family: 'Poppins', sans-serif;
-      font-size: .82rem; color: rgba(240,234,224,.6); letter-spacing: .02em;
-    }
-    .ha-over {
-      font-family: 'Poppins', sans-serif;
-      font-size: .75rem; color: var(--gold);
-      font-weight: 600; letter-spacing: .05em;
-    }
-
-    /* Exceeded state for donation progress bar */
-    .sc-bar.exceeded {
-      background: var(--gold);
-      box-shadow: 0 0 10px rgba(30,107,60,.55);
-    }
-
-    /* =============================================
-       THANK YOU CARD
-    ============================================= */
-    #thankyou {
-      padding: 5rem var(--site-gutter);
-      border-top: 1px solid var(--maroon-bdr);
-      background-color: var(--bg2);
-      background-image: url('Temporary Screenshots/Background design full size.png');
-      background-size: 600px auto;
-      background-blend-mode: multiply;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .ty-card {
-      aspect-ratio: 9 / 16;
-      width: min(400px, 85vw);
-      background: var(--maroon3);
-      border: 1px solid rgba(201,160,74,.4);
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: space-between;
-      padding: clamp(1.75rem, 5%, 2.5rem) clamp(1.25rem, 6%, 2rem);
-      position: relative; overflow: hidden;
-      text-align: center;
-    }
-    .ty-card::before {
-      content: '';
-      position: absolute; inset: 0; pointer-events: none;
-      background: repeating-linear-gradient(
-        -52deg, transparent, transparent 60px,
-        rgba(201,160,74,.025) 60px, rgba(201,160,74,.025) 61px
-      );
-    }
-    .ty-card::after {
-      content: '★';
-      position: absolute; font-size: 18rem; font-weight: 900;
-      color: rgba(201,160,74,.05); bottom: -4rem; right: -4rem;
-      line-height: 1; pointer-events: none;
-    }
-    .ty-top, .ty-mid, .ty-bot {
-      display: flex; flex-direction: column;
-      align-items: center; position: relative; z-index: 1;
-    }
-    .ty-top { gap: .55rem; }
-    .ty-mid { gap: .9rem; }
-    .ty-bot { gap: .65rem; }
-
-    .ty-brand {
-      font-family: 'Poppins', sans-serif;
-      font-size: .6rem; font-weight: 700;
-      letter-spacing: .2em; text-transform: uppercase;
-      color: rgba(201,160,74,.65);
-    }
-    .ty-line { width: 28px; height: 1px; background: rgba(201,160,74,.35); }
-
-    .ty-heading {
-      font-size: clamp(3.8rem, 16vw, 5.5rem);
-      font-weight: 900; text-transform: uppercase;
-      letter-spacing: -.03em; line-height: .9;
-      color: #f0eae0;
-    }
-    .ty-heading em { color: var(--gold); font-style: italic; }
-
-    .ty-amount {
-      font-size: clamp(2.8rem, 11vw, 4rem);
-      font-weight: 900; letter-spacing: -.04em; line-height: 1;
-      color: var(--gold);
-    }
-    .ty-amount .ty-unit { font-size: 55%; font-weight: 700; }
-
-    .ty-raised {
-      font-family: 'Poppins', sans-serif;
-      font-size: .68rem; color: rgba(240,234,224,.5);
-      letter-spacing: .1em; text-transform: uppercase;
-    }
-    .ty-badge {
-      font-family: 'Poppins', sans-serif;
-      font-size: .7rem; font-weight: 600;
-      color: var(--gold); letter-spacing: .06em;
-      border: 1px solid rgba(201,160,74,.35);
-      padding: .38rem .9rem;
-    }
-
-    .ty-cause {
-      font-family: 'Poppins', sans-serif;
-      font-size: .68rem; color: rgba(240,234,224,.45);
-      letter-spacing: .04em; line-height: 1.65;
-    }
-    .ty-logo-wrap {
-      background: #fff; padding: .35rem .75rem;
-    }
-    .ty-logo-wrap img { height: 22px; width: auto; display: block; }
-    .ty-url {
-      font-family: 'Poppins', sans-serif;
-      font-size: .58rem; color: rgba(201,160,74,.5);
-      letter-spacing: .15em; text-transform: uppercase;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .intro > *, .js .panel { opacity: 1; transform: none; }
     }
   </style>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<!-- ==============================
-     NAV
-=============================== -->
-<nav>
-  <a class="nav-brand" href="#hero">
-    <div>
-      <span class="nav-brand-top"><em>LEWZ</em></span>
-      <span class="nav-brand-sub">Forward For Men</span>
-    </div>
+
+<div class="site-switch" role="navigation" aria-label="Lewz in Motion sites">
+  <a class="ss-home" href="index.html" aria-current="page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+    <span class="ss-home-label">Lewz in Motion</span>
   </a>
-  <ul class="nav-links">
-    <li><a href="#stats">Live Stats</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#awareness">Mental Health</a></li>
-    <li>
-      <a href="https://www.instagram.com/lewzinmotion/" target="_blank" rel="noopener noreferrer" class="nav-ig" aria-label="Instagram">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-          <circle cx="12" cy="12" r="4"/>
-          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-        </svg>
-      </a>
-    </li>
-    <li>
-      <a href="https://www.tiktok.com/@l.e.w.z" target="_blank" rel="noopener noreferrer" class="nav-ig" aria-label="TikTok">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.01a8.16 8.16 0 0 0 4.77 1.52V7.07a4.85 4.85 0 0 1-1-.38z"/>
-        </svg>
-      </a>
-    </li>
-    <li>
-      <a href="https://www.facebook.com/profile.php?id=61590476155558" target="_blank" rel="noopener noreferrer" class="nav-ig" aria-label="Facebook">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-        </svg>
-      </a>
-    </li>
-    <li>
-      <a href="https://linktr.ee/Lewzinmotion" target="_blank" rel="noopener noreferrer" class="nav-ig" aria-label="Linktree">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="12" y1="3" x2="12" y2="10"/>
-          <line x1="12" y1="10" x2="7" y2="5"/>
-          <line x1="12" y1="10" x2="17" y2="5"/>
-          <line x1="12" y1="14" x2="5" y2="9"/>
-          <line x1="12" y1="14" x2="19" y2="9"/>
-          <line x1="12" y1="14" x2="12" y2="21"/>
-        </svg>
-      </a>
-    </li>
-    <li><a href="https://whydonate.com/fundraising/forward-for-men-richmondfoundation" target="_blank" rel="noopener noreferrer" class="nav-donate">Donate</a></li>
+  <ul class="ss-links">
+    <li><a class="ss-ffm" href="forward-for-men.html">Forward For Men</a></li>
+    <li><a class="ss-bb" href="beyond-borders.html">Beyond Borders</a></li>
   </ul>
-  <div class="nav-logo-right">
-    <img src="Lewz Forward for men icon.jpg" alt="Lewz Forward for Men">
-  </div>
-</nav>
-
-<!-- ==============================
-     HERO
-=============================== -->
-<section id="hero">
-  <div class="hero-inner">
-
-    <div class="hero-partner hero-anim">
-      <span class="hero-partner-lewz"><em>LEWZ</em></span>
-      <span class="hero-partner-x">×</span>
-      <img src="Temporary Screenshots/Richmond Foundation Logo.jpg" alt="Richmond Foundation" class="hero-partner-logo" />
-    </div>
-
-    <div class="hero-eyebrow hero-anim" style="transition-delay:.05s">
-      <span></span>
-      28-Day Challenge &nbsp;·&nbsp; June 2026
-    </div>
-
-    <h1 class="hero-h1 hero-anim" style="transition-delay:.1s">
-      FORWARD<br>
-      <span class="hl">FOR MEN</span>
-    </h1>
-
-    <div class="hero-quote hero-anim" style="transition-delay:.2s">
-      <p>"Be brave enough to start. Bold enough to keep going. Loud enough to break the silence."</p>
-    </div>
-    <p class="hero-quote-attr hero-anim" style="transition-delay:.25s">— Forward For Men, 2026</p>
-
-    <div class="hero-dates hero-anim" style="transition-delay:.3s">
-      1 June – 28 June 2026
-    </div>
-
-    <p class="hero-desc hero-anim" style="transition-delay:.38s">
-      A 28-day team running challenge raising awareness and donations for men's mental health —
-      <strong>100 metres at a time. One conversation at a time.</strong>
-      For every <strong>€1 donated</strong> the team runs 100 metres. For every
-      <strong>10 new followers</strong> gained, they run an extra 100 metres.
-      Every kilometre is earned as a team — no one runs alone.
-    </p>
-
-    <a href="https://whydonate.com/fundraising/forward-for-men-richmondfoundation" target="_blank" rel="noopener noreferrer" class="hero-cta hero-anim" style="transition-delay:.46s">Donate Now</a>
-
-    <div class="hero-achievement hero-anim" style="transition-delay:.56s">
-      <div class="ha-badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        €4,000 Target Exceeded
-      </div>
-      <div class="ha-amount"><span class="ha-unit">€</span>5,417</div>
-      <div class="ha-sub">raised for men's mental health</div>
-      <div class="ha-over">+€1,417 beyond the goal — thank you all.</div>
-    </div>
-
-  </div>
-
-  <div class="hero-scroll" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 5v14M5 12l7 7 7-7"/>
-    </svg>
-    Scroll
-  </div>
-</section>
-
-<!-- ==============================
-     MARQUEE STRIP
-=============================== -->
-<div class="marquee-strip" aria-hidden="true">
-  <div class="marquee-track">
-    <!-- Repeated twice for seamless loop -->
-    <span class="item"><em>28 Days</em><span class="dot"></span></span>
-    <span class="item">Every Step Counts<span class="dot"></span></span>
-    <span class="item"><em>Men's Mental Health</em><span class="dot"></span></span>
-    <span class="item">Break the Stigma<span class="dot"></span></span>
-    <span class="item"><em>€1 = 100m</em><span class="dot"></span></span>
-    <span class="item">Forward For Men<span class="dot"></span></span>
-    <span class="item"><em>Lewz</em><span class="dot"></span></span>
-    <span class="item">1 June – 28 June 2026<span class="dot"></span></span>
-    <span class="item"><em>28 Days</em><span class="dot"></span></span>
-    <span class="item">Every Step Counts<span class="dot"></span></span>
-    <span class="item"><em>Men's Mental Health</em><span class="dot"></span></span>
-    <span class="item">Break the Stigma<span class="dot"></span></span>
-    <span class="item"><em>€1 = 100m</em><span class="dot"></span></span>
-    <span class="item">Forward For Men<span class="dot"></span></span>
-    <span class="item"><em>Lewz</em><span class="dot"></span></span>
-    <span class="item">1 June – 28 June 2026<span class="dot"></span></span>
-  </div>
 </div>
 
-<!-- ==============================
-     STATS
-=============================== -->
-<section id="stats">
-  <div class="sec-wrap">
-    <div class="sec-head anim">
-      <span class="sec-eyebrow">Live Progress</span>
-      <h2 class="sec-title">Campaign Stats</h2>
-      <p class="sec-sub">Every euro donated and every new follower adds real distance to our run</p>
-    </div>
-  </div>
+<main>
+  <header class="intro">
+    <h1><span>Lewz</span> <span class="in">in Motion</span></h1>
+    <p>
+      A group of friends from Malta who take on hard challenges for causes that matter.
+      <strong>Pick a campaign to see what we're up to.</strong>
+    </p>
+  </header>
 
-  <div style="max-width:var(--max-w); margin:0 auto; padding:0 var(--site-gutter)">
-    <div class="stats-grid">
+  <section class="campaigns" aria-label="Campaigns">
 
-      <!-- DONATIONS -->
-      <div class="stat-cell anim" data-ghost="€">
-        <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 8.5a4 4 0 1 0 0 7"/><line x1="9" y1="11" x2="14" y2="11"/><line x1="9" y1="13" x2="14" y2="13"/></svg>
-        <div class="sc-label">Total Donated</div>
-        <div class="sc-num"><span class="unit">€</span><span id="val-don">0</span></div>
-        <div class="sc-note">Target: €4,000</div>
-        <div class="sc-bar-wrap"><div class="sc-bar" id="bar-don"></div></div>
-        <div class="sc-bar-meta"><span id="pct-don">0%</span><span>€4,000</span></div>
+    <a class="panel panel-ffm" href="forward-for-men.html">
+      <span class="panel-status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        Completed · June 2026
+      </span>
+      <div class="ffm-figure">
+        <b>€5,417</b>
+        <span>raised of €4,000</span>
       </div>
-
-      <!-- KM -->
-      <div class="stat-cell anim" data-ghost="KM" style="transition-delay:.1s">
-        <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <div class="sc-label">Kilometres Run</div>
-        <div class="sc-num"><span id="val-km">0</span><span class="unit"> km</span></div>
-        <div class="sc-note">€1 = 100m &nbsp;·&nbsp; 10 followers = 100m</div>
-        <div class="sc-bar-wrap"><div class="sc-bar" id="bar-km"></div></div>
-        <div class="sc-bar-meta"><span id="pct-km">0%</span><span>400 km</span></div>
-      </div>
-
-      <!-- FOLLOWERS -->
-      <div class="stat-cell anim" data-ghost="FOL" style="transition-delay:.2s">
-        <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <div class="sc-label">New Followers</div>
-        <div class="sc-num"><span id="val-fol">0</span></div>
-        <div class="sc-note">Every 10 = +100m for the team</div>
-        <div class="sc-bar-wrap"><div class="sc-bar" id="bar-fol"></div></div>
-        <div class="sc-bar-meta"><span id="pct-fol">0%</span><span>500</span></div>
-      </div>
-
-      <!-- WEEK -->
-      <div class="stat-cell anim" data-ghost="WK" style="transition-delay:.3s">
-        <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <div class="sc-label">Campaign Week</div>
-        <div class="sc-num"><span id="val-wk">—</span><span class="unit"> / 4</span></div>
-        <div class="sc-note" id="wk-label">Starts 1 June 2026</div>
-        <div class="w-pips" id="w-pips"></div>
-        <div class="sc-bar-wrap"><div class="sc-bar" id="bar-wk"></div></div>
-        <div class="sc-bar-meta"><span id="pct-wk">0%</span><span>28 days</span></div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ==============================
-     ABOUT — 3 CELLS
-=============================== -->
-<section id="about">
-  <div class="sec-wrap" style="padding-top:5.5rem; padding-bottom:3rem">
-    <div class="sec-head anim">
-      <span class="sec-eyebrow">The Full Picture</span>
-      <h2 class="sec-title">What Is This All About?</h2>
-      <p class="sec-sub">A challenge, a cause, and a community — all moving forward together</p>
-    </div>
-  </div>
-
-  <div class="about-grid">
-
-    <div class="about-cell anim" data-num="01">
-      <svg class="ac-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
-      <h3 class="ac-title">The Challenge</h3>
-      <div class="ac-body">
-        <p>28 days. One team. Goal: <strong style="color:var(--gold)">€4,000 by 28 June.</strong> Every kilometre earned through donations and community support.</p>
-        <ul class="ac-list">
-          <li>Daily running updates throughout June</li>
-          <li>Mental health quotes and questions</li>
-          <li>Weekly recaps and final community run details</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="about-cell anim" data-num="02" style="transition-delay:.1s">
-      <svg class="ac-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-      <h3 class="ac-title">The Cause</h3>
-      <div class="ac-body">
-        <p>Too many men struggle in silence. Speaking up is not weakness — it's strength. We're running to raise awareness and start conversations that matter.</p>
-        <ul class="ac-list">
-          <li>Raising awareness around men's mental health</li>
-          <li>Breaking the stigma around asking for help</li>
-          <li>Encouraging men to open up and speak out</li>
-          <li>All funds donated to the Richmond Foundation</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="about-cell anim" data-num="03" style="transition-delay:.2s">
-      <svg class="ac-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      <h3 class="ac-title">The Community</h3>
-      <div class="ac-body">
-        <p>We are a group of friends, aged 19–20. Not professional runners — just people trying to move forward for something that matters.</p>
-        <ul class="ac-list">
-          <li>Join the final run on 28 June — everyone welcome</li>
-          <li>5 km walk/run for all fitness levels</li>
-          <li>10 km run for those pushing further</li>
-          <li>Longer distances available for keen runners</li>
-        </ul>
-      </div>
-    </div>
-
-  </div>
-  <div style="height:5.5rem; background-color:var(--card); background-image:url('Temporary Screenshots/Background design full size.png'); background-size:600px auto; background-blend-mode:multiply;"></div>
-</section>
-
-<!-- ==============================
-     AWARENESS SECTION
-=============================== -->
-<section id="awareness">
-  <div class="sec-wrap">
-    <div class="sec-head anim">
-      <span class="sec-eyebrow">Know the Facts</span>
-      <h2 class="sec-title">Men's Mental Health</h2>
-      <p class="sec-sub">Understanding the issue is the first step towards changing it</p>
-    </div>
-
-    <ul class="awareness-facts">
-
-      <li class="af-item anim">
-        <span class="af-num">01</span>
-        <p class="af-text">Men are significantly less likely than women to seek help for their mental health, often due to deeply ingrained social norms that equate emotional expression with weakness — yet <strong>silence can carry a very heavy cost.</strong></p>
-      </li>
-
-      <li class="af-item anim" style="transition-delay:.1s">
-        <span class="af-num">02</span>
-        <p class="af-text">Globally and locally, men are disproportionately affected by untreated mental health conditions, with <strong>stigma remaining one of the greatest barriers</strong> to reaching out for support.</p>
-      </li>
-
-      <li class="af-item anim" style="transition-delay:.2s">
-        <span class="af-num">03</span>
-        <p class="af-text">Men account for <strong>nearly 80% of suicides.</strong></p>
-      </li>
-
-      <li class="af-item anim" style="transition-delay:.3s">
-        <span class="af-num">04</span>
-        <p class="af-text">Men are more likely to mask distress through overworking, substance use, or withdrawal — making it all the more important that <strong>those around them stay attentive.</strong></p>
-      </li>
-
-    </ul>
-
-
-    <span class="helplines-eyebrow anim" style="transition-delay:.4s">Helpline Information</span>
-    <div class="helplines-grid anim" style="transition-delay:.45s">
-
-      <div class="helpline-card" data-ghost="1770">
-        <div class="hc-label">Richmond Foundation Helpline</div>
-        <div class="hc-num">1770</div>
-        <div class="hc-hours">
-          Monday – Friday &nbsp;·&nbsp; 8:00 AM – 8:00 PM<br>
-          Saturday &nbsp;·&nbsp; 8:00 AM – 4:00 PM
-        </div>
-      </div>
-
-      <div class="helpline-card" data-ghost="1579">
-        <div class="hc-label">National Helpline</div>
-        <div class="hc-num">1579</div>
-        <div class="hc-hours">24 hours a day &nbsp;·&nbsp; 7 days a week</div>
-      </div>
-
-    </div>
-
-    <a href="https://www.richmond.org.mt/" target="_blank" rel="noopener noreferrer" class="partner-block anim" style="transition-delay:.5s; text-decoration:none; cursor:pointer;">
-      <div class="partner-logo">
-        <img src="Temporary Screenshots/Richmond Foundation Logo.jpg" alt="Richmond Foundation" />
-      </div>
-      <div class="partner-divider"></div>
-      <div class="partner-text">
-        <span class="partner-eyebrow">In Partnership With</span>
-        <div class="partner-name">Richmond Foundation</div>
-        <p class="partner-desc">All funds raised go directly to the Richmond Foundation — Malta's leading mental health NGO, providing professional support, counselling, and community services to those in need.</p>
+      <div class="panel-body">
+        <h2 class="panel-title">Forward<br><em>For Men</em></h2>
+        <p class="panel-desc">
+          28 days of team running for men's mental health, with every euro going to the
+          <strong>Richmond Foundation</strong>.
+        </p>
+        <span class="panel-go">
+          Visit Forward For Men
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
       </div>
     </a>
 
-  </div>
-</section>
-
-<!-- ==============================
-     COLLABORATORS SECTION
-=============================== -->
-<section id="collaborators" style="border-top:1px solid var(--maroon-bdr); padding:clamp(3rem,5.5vw,5.5rem) 0; background-color:var(--bg2); background-image:url('Temporary Screenshots/Background design full size.png'); background-size:600px auto; background-blend-mode:multiply;">
-  <div class="sec-wrap">
-    <div class="collab-wrap anim" style="margin-top:0;">
-      <span class="collab-eyebrow">Collaborators</span>
-      <a href="https://nifsstrips.com/" target="_blank" rel="noopener noreferrer" class="collab-link" aria-label="Nif's Strips — visit nifsstrips.com">
-        <img src="Temporary Screenshots/Nifs Strips Link.png" alt="Nif's Strips" style="filter: drop-shadow(0 6px 22px rgba(0,0,0,0.5));" />
-      </a>
-      <p class="collab-code">Use Code <strong>#LEWZ</strong> at Checkout</p>
-    </div>
-  </div>
-</section>
-
-<!-- ==============================
-     CTA SECTION
-=============================== -->
-<section id="cta">
-  <div class="cta-inner anim">
-    <span class="sec-eyebrow">Make It Count</span>
-    <h2 class="cta-h2">
-      <span class="block">Every Euro</span>
-      <span class="block">Moves Us</span>
-      <span class="block"><em>Further Forward</em></span>
-    </h2>
-
-    <p class="cta-body">
-      Your donation directly translates to kilometres run.
-      <strong>€1 = 100 metres.</strong> No donation is too small —
-      every euro, follow, and share shows up on the road when the team laces up.
-      <strong>Every 100 metres matters.</strong>
-    </p>
-
-    <div class="breakdown">
-      <span class="bc"><em>€1</em> = 100m</span>
-      <span class="bc"><em>€10</em> = 1 km</span>
-      <span class="bc"><em>€25</em> = 2.5 km</span>
-      <span class="bc"><em>€50</em> = 5 km</span>
-      <span class="bc"><em>€100</em> = 10 km</span>
-      <span class="bc"><em>€400</em> = 40 km</span>
-    </div>
-
-    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:2rem; margin-bottom:0;">
-      <a href="https://whydonate.com/fundraising/forward-for-men-richmondfoundation" target="_blank" rel="noopener noreferrer" class="hero-cta" style="margin-bottom:0;">Donate Now — Run the Distance</a>
-      <div style="display:flex; flex-direction:column; align-items:center; gap:.5rem;">
-        <img src="Temporary Screenshots/qr-code.jpg" alt="Scan to donate" style="width:110px; height:110px; object-fit:contain; border:2px solid var(--gold-bdr); background:var(--card); padding:6px;" />
-        <span style="font-family:'Poppins',sans-serif; font-size:.6rem; color:var(--t3); letter-spacing:.12em; text-transform:uppercase;">Scan to donate</span>
+    <a class="panel panel-bb" href="beyond-borders.html">
+      <svg class="bb-sun" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <g id="ray">
+            <polygon points="50,2 52.2,26 47.8,26" />
+            <polygon points="50,2 52.2,26 47.8,26" transform="rotate(-11 50 50) translate(0 7)" />
+            <polygon points="50,2 52.2,26 47.8,26" transform="rotate(11 50 50) translate(0 7)" />
+          </g>
+        </defs>
+        <g fill="#FCD116">
+          <g class="rays">
+            <use href="#ray"/>
+            <use href="#ray" transform="rotate(45 50 50)"/>
+            <use href="#ray" transform="rotate(90 50 50)"/>
+            <use href="#ray" transform="rotate(135 50 50)"/>
+            <use href="#ray" transform="rotate(180 50 50)"/>
+            <use href="#ray" transform="rotate(225 50 50)"/>
+            <use href="#ray" transform="rotate(270 50 50)"/>
+            <use href="#ray" transform="rotate(315 50 50)"/>
+          </g>
+          <circle cx="50" cy="50" r="15"/>
+        </g>
+      </svg>
+      <span class="panel-status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Coming next · Philippines to Seoul
+      </span>
+      <div class="panel-body">
+        <h2 class="panel-title">Beyond<br><em>Borders</em></h2>
+        <p class="panel-desc">
+          From Malta to the Philippines to World Youth Day Seoul 2027, raising money for the Missionary Society of Saint Paul. The more we raise, the more Filipino youths we can bring.
+        </p>
+        <span class="panel-go">
+          Visit Beyond Borders
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
       </div>
-    </div>
+    </a>
 
-    <p style="margin-top:1.5rem; font-family:'Poppins',sans-serif; font-size:.82rem; color:var(--t2); letter-spacing:.04em;">
-      Donate &nbsp;·&nbsp; Follow &nbsp;·&nbsp; Share &nbsp;·&nbsp; Start the conversation.
-    </p>
+  </section>
+</main>
 
-    <div style="margin-top:2rem; display:flex; align-items:center; justify-content:center; gap:1.25rem; flex-wrap:wrap;">
-      <span style="font-family:'Poppins',sans-serif; font-size:.62rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--t3);">Donations go to</span>
-      <div style="background:#fff; padding:.6rem 1.1rem; border:1px solid var(--gold-bdr); flex-shrink:0;">
-        <img src="Temporary Screenshots/Richmond Foundation Logo.jpg" alt="Richmond Foundation" style="height:36px; width:auto; display:block;" />
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==============================
-     THANK YOU
-=============================== -->
-<section id="thankyou">
-  <div class="ty-card anim">
-
-    <div class="ty-top">
-      <div class="ty-brand">Lewz · Forward For Men</div>
-      <div class="ty-line"></div>
-      <div class="ty-brand">1 June – 28 June 2026</div>
-    </div>
-
-    <div class="ty-mid">
-      <div class="ty-heading">THANK<br><em>YOU.</em></div>
-      <div class="ty-amount"><span class="ty-unit">€</span>5,417</div>
-      <div class="ty-raised">raised for men's mental health</div>
-      <div class="ty-badge">€4,000 target — exceeded ✓</div>
-    </div>
-
-    <div class="ty-bot">
-      <div class="ty-cause">All funds go directly to the<br>Richmond Foundation Malta</div>
-      <div class="ty-logo-wrap">
-        <img src="Temporary Screenshots/Richmond Foundation Logo.jpg" alt="Richmond Foundation" />
-      </div>
-      <div class="ty-url">lewzforwardformen.com</div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ==============================
-     FOOTER
-=============================== -->
 <footer>
-  <ul class="footer-links">
-    <li><a href="#hero">Home</a></li>
-    <li><a href="#stats">Live Stats</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#awareness">Mental Health</a></li>
-    <li><a href="https://whydonate.com/fundraising/forward-for-men-richmondfoundation" target="_blank" rel="noopener noreferrer">Donate</a></li>
+  <ul class="socials">
     <li><a href="https://www.instagram.com/lewzinmotion/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
     <li><a href="https://www.tiktok.com/@l.e.w.z" target="_blank" rel="noopener noreferrer">TikTok</a></li>
     <li><a href="https://www.facebook.com/profile.php?id=61590476155558" target="_blank" rel="noopener noreferrer">Facebook</a></li>
     <li><a href="https://linktr.ee/Lewzinmotion" target="_blank" rel="noopener noreferrer">Linktree</a></li>
   </ul>
-
-  <div class="footer-legal">
-    <p>1 June – 28 June 2026</p>
-    <p>Men's Mental Health Awareness</p>
-    <p style="margin-top:.4rem">Built with purpose.</p>
-  </div>
+  <p class="foot-note">Lewz in Motion · Malta</p>
 </footer>
 
-<!-- ==============================
-     ADMIN BUTTON
-=============================== -->
-<button id="admin-btn" title="Admin panel (Ctrl+Shift+A)" aria-label="Open admin panel">
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="3"/>
-    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-  </svg>
-</button>
-
-<!-- ==============================
-     ADMIN PANEL
-=============================== -->
-<div id="admin-panel" role="dialog" aria-label="Admin panel" aria-modal="true">
-  <div class="ap-head">
-    <h3>Admin Panel</h3>
-    <button class="ap-x" id="admin-close" aria-label="Close">✕</button>
-  </div>
-  <div class="ap-field">
-    <label for="ap-don">Total Donated (€)</label>
-    <input type="number" id="ap-don" min="0" max="99999" step="1" placeholder="0" />
-  </div>
-  <div class="ap-field">
-    <label for="ap-fol">New Followers Gained</label>
-    <input type="number" id="ap-fol" min="0" step="1" placeholder="0" />
-  </div>
-  <div class="ap-field">
-    <label for="ap-km">Kilometres Run (manual override)</label>
-    <input type="number" id="ap-km" min="0" step="0.1" placeholder="Auto-calculated" />
-    <p class="ap-hint">Leave blank to auto-calculate from donations + followers</p>
-  </div>
-  <button class="ap-save" id="admin-save">Save &amp; Update Dashboard</button>
-  <p class="ap-foot">Ctrl+Shift+A to toggle · Values saved to database</p>
-</div>
-
-<!-- ==============================
-     TOAST
-=============================== -->
-<div id="toast" role="status" aria-live="polite">Stats updated</div>
-
-<!-- ==============================
-     SCRIPT
-=============================== -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
-  /* ===== SUPABASE ===== */
-  const _sb = supabase.createClient(
-    'https://rhktenawjiaenpdugbcp.supabase.co',
-    'sb_publishable_xmf0v0uyfPNik7IVahRiAQ_s4tXdjYj'
-  );
-
-  let state = { don: 0, fol: 0, kmO: null };
-
-  async function loadFromDB() {
-    const { data, error } = await _sb.from('stats').select('*').eq('id', 1).single();
-    if (error || !data) return { don: 0, fol: 0, kmO: null };
-    return { don: data.don ?? 0, fol: data.fol ?? 0, kmO: data.km_override ?? null };
-  }
-
-  async function storeToDB({ don, fol, kmO }) {
-    await _sb.from('stats').update({
-      don,
-      fol,
-      km_override: kmO,
-      updated_at: new Date().toISOString()
-    }).eq('id', 1);
-  }
-
-  /* ===== CALC ===== */
-  function calcKm(don, fol, kmO) {
-    if (kmO !== null && kmO !== '') return +kmO;
-    return Math.round(((don * 0.1) + (Math.floor(fol / 10) * 0.1)) * 10) / 10;
-  }
-
-  function calcWeek() {
-    const s = new Date('2026-06-01T00:00:00');
-    const e = new Date('2026-06-28T23:59:59');
-    const n = new Date();
-    if (n < s) return { w: 0, pct: 0, label: 'Starts 1 June 2026' };
-    if (n > e) return { w: 4, pct: 100, label: 'Campaign Complete' };
-    const days = Math.floor((n - s) / 86400000);
-    const w = Math.min(4, Math.floor(days / 7) + 1);
-    return { w, pct: Math.round(((n - s) / (e - s)) * 100), label: `Day ${days + 1} of 28` };
-  }
-
-  /* ===== RENDER ===== */
-  function fmt(n) {
-    return n >= 1000 ? n.toLocaleString('en-IE', { maximumFractionDigits: 0 })
-         : n % 1 !== 0 ? n.toFixed(1)
-         : n.toString();
-  }
-
-  function setBar(id, pct) {
-    const el = document.getElementById(id);
-    if (el) el.style.width = Math.min(100, pct) + '%';
-  }
-
-  function setPct(id, pct) {
-    const el = document.getElementById(id);
-    if (el) el.textContent = Math.round(Math.min(100, pct)) + '%';
-  }
-
-  function render(s) {
-    const km = calcKm(s.don, s.fol, s.kmO);
-    const wk = calcWeek();
-
-    const donPct = (s.don / 4000) * 100;
-    document.getElementById('val-don').textContent = fmt(s.don);
-    setBar('bar-don', donPct);
-    const pctDonEl = document.getElementById('pct-don');
-    if (pctDonEl) pctDonEl.textContent = Math.round(donPct) + '%';
-    const barDon = document.getElementById('bar-don');
-    const noteDon = document.querySelector('[data-ghost="€"] .sc-note');
-    if (s.don >= 4000) {
-      if (barDon) barDon.classList.add('exceeded');
-      if (noteDon) noteDon.innerHTML = 'Target exceeded ✓ &nbsp;+€' + fmt(s.don - 4000);
-    } else {
-      if (barDon) barDon.classList.remove('exceeded');
-      if (noteDon) noteDon.textContent = 'Target: €4,000';
-    }
-
-    document.getElementById('val-km').textContent = fmt(km);
-    setBar('bar-km', (km / 400) * 100);
-    setPct('pct-km', (km / 400) * 100);
-
-    document.getElementById('val-fol').textContent = fmt(s.fol);
-    setBar('bar-fol', (s.fol / 500) * 100);
-    setPct('pct-fol', (s.fol / 500) * 100);
-
-    document.getElementById('val-wk').textContent = wk.w === 0 ? '—' : wk.w;
-    document.getElementById('wk-label').textContent = wk.label;
-    setBar('bar-wk', wk.pct);
-    setPct('pct-wk', wk.pct);
-
-    const pips = document.getElementById('w-pips');
-    pips.innerHTML = '';
-    for (let i = 1; i <= 4; i++) {
-      const d = document.createElement('div');
-      d.className = 'w-pip' + (i <= wk.w ? ' on' : '');
-      pips.appendChild(d);
-    }
-  }
-
-  /* ===== SCROLL ANIMATIONS ===== */
-  function initAnims() {
-    // Stagger grid children
-    document.querySelectorAll('.stats-grid .anim, .about-grid .anim').forEach((el, i) => {
-      if (!el.style.transitionDelay) el.style.transitionDelay = (i * 0.1) + 's';
-    });
-
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-    }, { threshold: 0.07 });
-
-    document.querySelectorAll('.anim').forEach(el => io.observe(el));
-  }
-
-  /* ===== ADMIN ===== */
-  const panel = document.getElementById('admin-panel');
-  const adminBtn = document.getElementById('admin-btn');
-
-  function openAdmin() {
-    document.getElementById('ap-don').value = state.don;
-    document.getElementById('ap-fol').value = state.fol;
-    document.getElementById('ap-km').value  = state.kmO !== null ? state.kmO : '';
-    panel.classList.add('open');
-    document.getElementById('ap-don').focus();
-  }
-  function closeAdmin() { panel.classList.remove('open'); }
-
-  adminBtn.addEventListener('click', () =>
-    panel.classList.contains('open') ? closeAdmin() : openAdmin()
-  );
-  document.getElementById('admin-close').addEventListener('click', closeAdmin);
-  document.addEventListener('click', e => {
-    if (panel.classList.contains('open') && !panel.contains(e.target) && e.target !== adminBtn)
-      closeAdmin();
-  });
-  document.addEventListener('keydown', e => {
-    if (e.ctrlKey && e.shiftKey && e.key === 'A') { e.preventDefault(); panel.classList.contains('open') ? closeAdmin() : openAdmin(); }
-    if (e.key === 'Escape' && panel.classList.contains('open')) closeAdmin();
-  });
-  document.querySelectorAll('#admin-panel input').forEach(i =>
-    i.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('admin-save').click(); })
-  );
-  document.getElementById('admin-save').addEventListener('click', async () => {
-    state = {
-      don: parseFloat(document.getElementById('ap-don').value) || 0,
-      fol: parseInt(document.getElementById('ap-fol').value, 10) || 0,
-      kmO: document.getElementById('ap-km').value.trim() !== '' ? parseFloat(document.getElementById('ap-km').value) : null,
-    };
-    render(state); closeAdmin(); toast('Saving…');
-    await storeToDB(state);
-    toast('Stats updated');
-  });
-
-  /* ===== TOAST ===== */
-  function toast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg; t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2600);
-  }
-
-  /* ===== HERO LOAD ANIMATIONS ===== */
-  function initHeroAnims() {
-    const heroEls = document.querySelectorAll('.hero-anim');
-    heroEls.forEach(el => {
-      setTimeout(() => el.classList.add('in'), 80);
-    });
-  }
-
-  /* ===== INIT ===== */
-  document.addEventListener('DOMContentLoaded', async () => {
-    state = await loadFromDB();
-    render(state);
-    initHeroAnims();
-    initAnims();
-  });
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
 </script>
 </body>
 </html>

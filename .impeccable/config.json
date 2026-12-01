@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-01T20:05:13.242Z",
+        "reason": "Brand commitment: Montserrat is the incumbent Lewz in Motion display face (PRODUCT.md)"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "forward-for-men.html"
+        ],
+        "createdAt": "2026-12-01T20:17:51.259Z",
+        "reason": "Claude triage: opacity 0 is the pre-reveal state of the .anim scroll entrance the user chose to keep; texture is visible after reveal"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "forward-for-men.html"
+        ],
+        "createdAt": "2026-12-01T20:17:51.461Z",
+        "reason": "Claude triage: marquee-strip is an intentional full-bleed ticker"
+      }
+    ]
+  }
+}

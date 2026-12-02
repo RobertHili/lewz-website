@@ -1,0 +1,15 @@
+# Netlify builds from GitHub. Only the public site files are copied into
+# dist/, so project files (notes, package.json, images not used) stay private.
+# Adding a new page or asset? Add it to the copy list below.
+[build]
+  publish = "dist"
+  command = """
+    rm -rf dist && mkdir -p "dist/Temporary Screenshots" && \
+    cp index.html forward-for-men.html beyond-borders.html site-switch.css \
+       google7cc3ed4f843741a6.html favicon.png "Lewz Forward for men icon.jpg" dist/ && \
+    cp "Temporary Screenshots/Background design full size.png" \
+       "Temporary Screenshots/Lewz Logo no Background.jpg" \
+       "Temporary Screenshots/Nifs Strips Link.png" \
+       "Temporary Screenshots/Richmond Foundation Logo.jpg" \
+       "Temporary Screenshots/qr-code.jpg" "dist/Temporary Screenshots/"
+  """

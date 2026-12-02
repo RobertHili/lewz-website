@@ -3,9 +3,15 @@ node_modules/
 .claude/
 .agents/
 skills-lock.json
-Temporary Screenshots/
+Temporary Screenshots/*
+!Temporary Screenshots/Background design full size.png
+!Temporary Screenshots/Lewz Logo no Background.jpg
+!Temporary Screenshots/Nifs Strips Link.png
+!Temporary Screenshots/Richmond Foundation Logo.jpg
+!Temporary Screenshots/qr-code.jpg
 screenshot.mjs
 ribbon-animation/
 
 # Local Netlify folder
 .netlify
+dist/

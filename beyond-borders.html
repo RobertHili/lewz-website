@@ -256,6 +256,11 @@
     .ready .lockup { opacity: 1; }
     .lockup img { display: block; height: clamp(110px, 13vw, 170px); width: auto; }
     @media (max-width: 959px) { .lockup { order: -2; } }
+    @media (max-width: 560px) {
+      .lockup { gap: .7rem; }
+      .lockup img { height: min(84px, 22vw); }
+      .lockup-x { font-size: 1.1rem; }
+    }
     .lockup-x { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 900; color: var(--ink2); line-height: 1; }
     .lockup a { display: block; transition: transform .3s var(--ease-out); }
     .lockup a:hover { transform: translateY(-3px); }
@@ -611,6 +616,10 @@
     <span class="lockup-x" aria-hidden="true">×</span>
     <a href="https://oratorjumssp.org/" target="_blank" rel="noopener noreferrer" aria-label="Missionary Society of Saint Paul website (opens in a new tab)">
       <img src="mssp-logo.png" alt="MSSP logo" width="440" height="454" />
+    </a>
+    <span class="lockup-x" aria-hidden="true">×</span>
+    <a href="https://wydseoul.org/en" target="_blank" rel="noopener noreferrer" aria-label="World Youth Day Seoul 2027 website (opens in a new tab)">
+      <img src="wyd-logo.png" alt="World Youth Day Seoul 2027 logo" width="265" height="300" />
     </a>
   </div>
   <div class="hero-copy">

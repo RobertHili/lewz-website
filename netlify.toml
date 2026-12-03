@@ -13,3 +13,16 @@
        "Temporary Screenshots/Richmond Foundation Logo.jpg" \
        "Temporary Screenshots/qr-code.jpg" "dist/Temporary Screenshots/"
   """
+
+# The old domain forwards to the new one, keeping the page path
+[[redirects]]
+  from = "https://lewzforwardformen.com/*"
+  to = "https://lewzinmotion.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.lewzforwardformen.com/*"
+  to = "https://lewzinmotion.com/:splat"
+  status = 301
+  force = true

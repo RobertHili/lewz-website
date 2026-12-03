@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 
-const LIVE = 'https://lewzforwardformen.com/forward-for-men.html';
+const LIVE = 'https://lewzinmotion.com/forward-for-men.html';
 const OUT  = 'C:/Users/rober/Desktop';
 
 const browser = await chromium.launch();

@@ -245,6 +245,15 @@
     .ready .hero-copy > *:nth-child(2) { transition-delay: .08s; }
     .ready .hero-copy > *:nth-child(3) { transition-delay: .16s; }
     .ready .hero-copy > *:nth-child(4) { transition-delay: .24s; }
+    .ready .hero-copy > *:nth-child(5) { transition-delay: .32s; }
+
+    /* Lewz Beyond Borders x MSSP lockup */
+    .lockup { display: flex; align-items: center; gap: clamp(.9rem, 2vw, 1.4rem); margin-bottom: clamp(1.5rem, 3vw, 2.2rem); }
+    .lockup img { display: block; height: clamp(72px, 9vw, 104px); width: auto; }
+    .lockup-x { font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 900; color: var(--ink2); line-height: 1; }
+    .lockup a { display: block; transition: transform .3s var(--ease-out); }
+    .lockup a:hover { transform: translateY(-3px); }
+    .lockup a:focus-visible { outline: 2px solid var(--blue); outline-offset: 6px; }
 
     /* =============================================
        JOURNEY BAND
@@ -592,6 +601,13 @@
 =============================== -->
 <section id="hero">
   <div class="hero-copy">
+    <div class="lockup">
+      <img src="bb-logo.png" alt="Lewz Beyond Borders logo" width="240" height="240" />
+      <span class="lockup-x" aria-hidden="true">×</span>
+      <a href="https://oratorjumssp.org/" target="_blank" rel="noopener noreferrer" aria-label="Missionary Society of Saint Paul website (opens in a new tab)">
+        <img src="mssp-logo.png" alt="MSSP logo" width="440" height="454" />
+      </a>
+    </div>
     <h1 class="hero-h1">
       <span class="h1-lewz">Lewz</span>
       Beyond <span class="h1-red">Borders</span>

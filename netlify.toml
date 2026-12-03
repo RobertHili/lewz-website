@@ -6,7 +6,7 @@
   command = """
     rm -rf dist && mkdir -p "dist/Temporary Screenshots" && \
     cp index.html forward-for-men.html beyond-borders.html site-switch.css \
-       google7cc3ed4f843741a6.html google27d36534a4649578.html bb-background.jpg robots.txt sitemap.xml favicon.png "Lewz Forward for men icon.jpg" dist/ && \
+       google7cc3ed4f843741a6.html google27d36534a4649578.html bb-background.jpg mssp-logo.png robots.txt sitemap.xml favicon.png "Lewz Forward for men icon.jpg" dist/ && \
     cp "Temporary Screenshots/Background design full size.png" \
        "Temporary Screenshots/Lewz Logo no Background.jpg" \
        "Temporary Screenshots/Nifs Strips Link.png" \

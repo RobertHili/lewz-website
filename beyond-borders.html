@@ -351,6 +351,23 @@
     .pillar a { color: var(--blue); font-weight: 600; text-underline-offset: 3px; }
     .pillar a:hover { color: var(--red); }
 
+    /* About the MSSP */
+    .mssp {
+      display: grid; grid-template-columns: auto 1fr; gap: 1.5rem 2rem; align-items: center;
+      margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: clamp(2rem, 4vw, 2.5rem);
+      border-top: 1px solid var(--line);
+    }
+    .mssp-logo { display: block; width: clamp(84px, 12vw, 120px); transition: transform .3s var(--ease-out); }
+    .mssp-logo img { display: block; width: 100%; height: auto; }
+    .mssp-logo:hover { transform: translateY(-3px); }
+    .mssp-logo:focus-visible { outline: 2px solid var(--blue); outline-offset: 6px; }
+    .mssp h3 { font-size: 1.05rem; font-weight: 900; text-transform: uppercase; color: var(--ink); margin-bottom: .6rem; }
+    .mssp p { font-family: 'Poppins', sans-serif; font-size: .95rem; line-height: 1.75; color: var(--ink2); max-width: 68ch; }
+    .mssp p + p { margin-top: .6rem; }
+    .mssp a.mssp-site { color: var(--blue); font-weight: 600; text-underline-offset: 3px; }
+    .mssp a.mssp-site:hover { color: var(--red); }
+    @media (max-width: 560px) { .mssp { grid-template-columns: 1fr; } }
+
     /* =============================================
        FUNDRAISING
     ============================================= */
@@ -705,6 +722,17 @@
         <p>Together with the <strong>Missionary Society of Saint Paul</strong>, a missionary society founded in Malta in 1910, who are part of the journey with us. Follow along on Instagram and TikTok for updates from every stop.</p>
       </div>
     </div>
+
+    <div class="mssp rise">
+      <a class="mssp-logo" href="https://oratorjumssp.org/" target="_blank" rel="noopener noreferrer" aria-label="Missionary Society of Saint Paul website (opens in a new tab)">
+        <img src="mssp-logo.png" alt="MSSP logo" width="440" height="454" loading="lazy" />
+      </a>
+      <div>
+        <h3>About the MSSP</h3>
+        <p>The Missionary Society of Saint Paul was founded in Malta by the Servant of God Joseph De Piro. Its priests have run the MSSP Oratory in Birkirkara since 1927, with catechism for children and adults, youth ministry, Lectio Divina groups, retreats and pilgrimages, all built around the Word of God, community, liturgy and outreach.</p>
+        <p><a class="mssp-site" href="https://oratorjumssp.org/" target="_blank" rel="noopener noreferrer">Visit oratorjumssp.org</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -807,7 +835,7 @@
     dates:             '',    // e.g. '3 – 17 March 2027'
     costPerYouth:      null,  // optional: cost to send one youth, e.g. 900 — shows "enough for N youths"
     donateUrl:         '',    // your fundraising page link
-    msspUrl:           '',    // the MSSP's website — turns their name into a link
+    msspUrl:           'https://oratorjumssp.org/',    // the MSSP's website — turns their name into a link
     qrImage:           '',    // e.g. 'Temporary Screenshots/bb-qr-code.jpg'
     target:            null,  // e.g. 5000
     raised:            null,  // e.g. 1250

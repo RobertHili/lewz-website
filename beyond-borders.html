@@ -326,6 +326,25 @@
        MISSION
     ============================================= */
     section.block { padding: clamp(4rem, 8vw, 6.5rem) 0; }
+
+    /* Intro video */
+    .intro {
+      display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 820px) { .intro { grid-template-columns: auto 1fr; } }
+    .intro-video {
+      width: min(100%, 360px); justify-self: center;
+      aspect-ratio: 9 / 16; background: var(--navy);
+      box-shadow: 0 24px 60px -24px rgba(0,26,82,.45);
+      border-bottom: 8px solid var(--red);
+    }
+    .intro-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .intro-copy p {
+      font-family: 'Poppins', sans-serif; font-size: 1.05rem; line-height: 1.8;
+      color: var(--ink2); max-width: 46ch; margin-top: 1.2rem;
+    }
+    @media (max-width: 819px) { .intro-copy { order: -1; text-align: center; } .intro-copy p { margin-inline: auto; } }
     .sec-title {
       font-size: clamp(2rem, 4.6vw, 3.4rem);
       font-weight: 900; text-transform: uppercase;
@@ -668,6 +687,24 @@
       </g>
     </svg>
     <span class="fp-caption">Malta → Philippines → Seoul</span>
+  </div>
+</section>
+
+<!-- ==============================
+     INTRO VIDEO
+=============================== -->
+<section id="intro" class="block" aria-label="Intro video">
+  <div class="wrap intro">
+    <div class="intro-video rise">
+      <video controls playsinline preload="none" poster="bb-intro-poster.jpg" width="720" height="1280">
+        <source src="bb-intro.mp4" type="video/mp4" />
+        Your browser can't play this video. <a href="bb-intro.mp4">Download it here</a>.
+      </video>
+    </div>
+    <div class="intro-copy rise">
+      <h2 class="sec-title">Watch the <em>intro</em></h2>
+      <p>Meet Lewz in Motion and see where Beyond Borders is heading: from Malta to the Philippines and on to World Youth Day Seoul 2027.</p>
+    </div>
   </div>
 </section>
 

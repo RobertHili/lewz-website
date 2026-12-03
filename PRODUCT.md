@@ -23,7 +23,7 @@ A small group of friends aged 19–20, not professionals, doing something hard f
 - Static HTML/CSS/JS, one self-contained file per page, deployed on Netlify. No build step.
 - Forward For Men reads live stats from Supabase (`stats` table, row id 1) and has a hidden admin panel (Ctrl+Shift+A).
 - Every page carries a shared top switcher bar linking Home / Forward For Men / Beyond Borders.
-- Open decisions for Beyond Borders: fundraising target, donation link and QR code, dates, cost per youth, and the MSSP website URL (unverified: missionarysocietyofstpaul.org). These stay as placeholders in the BB settings block until the user supplies them.
+- Open decisions for Beyond Borders: fundraising target, donation link and QR code, dates, cost per youth (the MSSP link uses the MSSP Oratory site, oratorjumssp.org, as the user asked). These stay as placeholders in the BB settings block until the user supplies them.
 
 ## Brand Commitments
 - Name: Lewz in Motion. Socials: instagram.com/lewzinmotion, tiktok.com/@l.e.w.z, Facebook, linktr.ee/Lewzinmotion.

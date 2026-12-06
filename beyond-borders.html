@@ -164,6 +164,29 @@
     }
     .hero-lede strong { color: var(--ink); font-weight: 800; }
 
+    /* Raised-so-far badge, high in the hero so visitors see it first */
+    .hero-raised {
+      display: inline-flex; align-items: center; gap: 1rem;
+      margin: 0 0 1.6rem; padding: .85rem 1.4rem .85rem 1.2rem;
+      background: var(--navy); color: #fff; text-decoration: none;
+      border-left: 6px solid var(--red);
+      transition: transform .3s var(--ease-out), background-color .2s;
+    }
+    .hero-raised:hover { transform: translateY(-2px); background: var(--blue); }
+    .hero-raised:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    .hero-raised b {
+      font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 900; letter-spacing: -.03em; line-height: 1;
+      color: var(--gold); font-variant-numeric: tabular-nums;
+    }
+    .hero-raised span { font-size: .95rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; line-height: 1.25; }
+    .hero-raised small { display: block; font-family: 'Poppins', sans-serif; font-size: .8rem; font-weight: 500; text-transform: none; letter-spacing: 0; color: rgba(255,255,255,.8); }
+    .hero-raised[hidden] { display: none; }
+    /* Phones: logos and flag come first, so lift the total above the title to keep it on the first screen */
+    @media (max-width: 959px) {
+      .hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
+      .hero-raised { order: -1; margin-bottom: 1.2rem; }
+    }
+
     .hero-facts {
       display: flex; flex-wrap: wrap; gap: .5rem 1.5rem;
       list-style: none; margin-bottom: 2.25rem;
@@ -650,6 +673,11 @@
       Beyond <span class="h1-red">Borders</span>
     </h1>
 
+    <a class="hero-raised" id="hero-raised" href="#fundraising">
+      <b data-bb-raised>€1,170</b>
+      <span>Raised so far<small>See our fundraising</small></span>
+    </a>
+
     <p class="hero-lede">
       From Malta to the Philippines, then on to <strong>World Youth Day Seoul 2027</strong> in South Korea.
       Every euro we raise helps young Filipinos experience World Youth Day.
@@ -976,6 +1004,14 @@
     img.src = BB.qrImage; img.alt = 'QR code to donate';
     qr.prepend(img);
     qr.classList.add('show');
+  }
+
+  // Raised-so-far badge in the hero
+  const heroRaised = document.getElementById('hero-raised');
+  if (BB.raised) {
+    heroRaised.querySelector('[data-bb-raised]').textContent = fmtEUR(BB.raised);
+  } else {
+    heroRaised.hidden = true;
   }
 
   // Fundraising meter

@@ -166,20 +166,23 @@
 
     /* Raised-so-far badge, high in the hero so visitors see it first */
     .hero-raised {
-      display: inline-flex; align-items: center; gap: 1rem;
-      margin: 0 0 1.6rem; padding: .85rem 1.4rem .85rem 1.2rem;
+      display: inline-flex; align-items: center;
+      margin: 0 0 1.6rem; padding: .55rem 1.5rem .6rem 1.25rem;
       background: var(--navy); color: #fff; text-decoration: none;
-      border-left: 6px solid var(--red);
+      border-left: 8px solid var(--red);
+      box-shadow: 0 18px 36px -18px rgba(0,0,0,.45);
       transition: transform .3s var(--ease-out), background-color .2s;
     }
     .hero-raised:hover { transform: translateY(-2px); background: var(--blue); }
     .hero-raised:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
     .hero-raised b {
-      font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 900; letter-spacing: -.03em; line-height: 1;
+      font-size: clamp(3rem, 7vw, 4.6rem); font-weight: 900; letter-spacing: -.04em; line-height: 1;
       color: var(--gold); font-variant-numeric: tabular-nums;
     }
-    .hero-raised span { font-size: .95rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; line-height: 1.25; }
-    .hero-raised small { display: block; font-family: 'Poppins', sans-serif; font-size: .8rem; font-weight: 500; text-transform: none; letter-spacing: 0; color: rgba(255,255,255,.8); }
+    /* Pops in with the hero so it is the first thing the eye lands on */
+    .js .hero-raised { opacity: 0; transform: scale(.85); }
+    .ready .hero-raised { opacity: 1; transform: none; transition: opacity .5s ease .35s, transform .7s cubic-bezier(.34,1.56,.64,1) .35s, background-color .2s; }
+    .ready .hero-raised:hover { transform: translateY(-2px); }
     .hero-raised[hidden] { display: none; }
     /* Phones: logos and flag come first, so lift the total above the title to keep it on the first screen */
     @media (max-width: 959px) {
@@ -673,9 +676,8 @@
       Beyond <span class="h1-red">Borders</span>
     </h1>
 
-    <a class="hero-raised" id="hero-raised" href="#fundraising">
+    <a class="hero-raised" id="hero-raised" href="#fundraising" aria-label="€1,170 raised so far. See our fundraising">
       <b data-bb-raised>€1,170</b>
-      <span>Raised so far<small>See our fundraising</small></span>
     </a>
 
     <p class="hero-lede">
@@ -1009,7 +1011,22 @@
   // Raised-so-far badge in the hero
   const heroRaised = document.getElementById('hero-raised');
   if (BB.raised) {
-    heroRaised.querySelector('[data-bb-raised]').textContent = fmtEUR(BB.raised);
+    const raisedEl = heroRaised.querySelector('[data-bb-raised]');
+    raisedEl.textContent = fmtEUR(BB.raised);
+    heroRaised.setAttribute('aria-label', fmtEUR(BB.raised) + ' raised so far. See our fundraising');
+    // Count up from zero as the badge pops in (skipped for reduced motion)
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      raisedEl.textContent = fmtEUR(0);
+      setTimeout(() => {
+        const t0 = performance.now(), dur = 1400;
+        const step = now => {
+          const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+          raisedEl.textContent = fmtEUR(Math.round(BB.raised * e));
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, 450);
+    }
   } else {
     heroRaised.hidden = true;
   }

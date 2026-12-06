@@ -499,10 +499,6 @@
     }
     .donate-to a { color: #fff; text-underline-offset: 3px; }
     .donate-to a:hover { color: var(--gold); }
-    .qr { display: none; flex-direction: column; align-items: center; gap: .5rem; }
-    .qr.show { display: flex; }
-    .qr img { width: 160px; height: 160px; object-fit: contain; background: var(--white); padding: 6px; }
-    .qr span { font-family: 'Poppins', sans-serif; font-size: .78rem; color: var(--on-blue); }
 
     /* =============================================
        PREVIOUS CAMPAIGN
@@ -873,9 +869,6 @@
       <div class="donate-actions">
         <a class="btn btn-gold" data-donate href="#donate">Donate</a>
         <a class="btn btn-ghost-white" href="https://linktr.ee/Lewzinmotion" target="_blank" rel="noopener noreferrer">All our links</a>
-        <div class="qr" id="qr">
-          <span>Scan to donate</span>
-        </div>
       </div>
       <p class="donate-to">Donations go to the <span data-bb="mssp">Missionary Society of Saint Paul (MSSP)</span></p>
     </div>
@@ -935,7 +928,6 @@
     costPerYouth:      null,  // optional: cost to send one youth, e.g. 900 — shows "enough for N youths"
     donateUrl:         'https://revolut.me/giovann_tab/pocket/SL0E8BDluI',    // your fundraising page link
     msspUrl:           'https://oratorjumssp.org/',    // the MSSP's website — turns their name into a link
-    qrImage:           'bb-donate-qr.jpg',    // e.g. 'Temporary Screenshots/bb-qr-code.jpg'
     target:            null,  // e.g. 5000
     raised:            1170,  // total raised so far, in euros
     raisedNote:        '',    // optional line under the total
@@ -976,13 +968,6 @@
     navDonate.href = BB.donateUrl; navDonate.target = '_blank'; navDonate.rel = 'noopener noreferrer';
   }
 
-  if (BB.donateUrl && BB.qrImage) {
-    const qr = document.getElementById('qr');
-    const img = new Image();
-    img.src = BB.qrImage; img.alt = 'QR code to donate';
-    qr.prepend(img);
-    qr.classList.add('show');
-  }
 
   // Fundraising meter
   const meter = document.getElementById('meter');

@@ -23,7 +23,7 @@ A small group of friends aged 19–20, not professionals, doing something hard f
 - Static HTML/CSS/JS, one self-contained file per page. Hosted on Cloudflare Workers (static assets): pushes to master on GitHub build with build.sh into dist/ and deploy via wrangler.jsonc. New pages or assets must be added to build.sh. Netlify only keeps the old lewzforwardformen.com domain redirecting to lewzinmotion.com.
 - Forward For Men reads live stats from Supabase (`stats` table, row id 1) and has a hidden admin panel (Ctrl+Shift+A).
 - Every page carries a shared top switcher bar linking Home / Forward For Men / Beyond Borders.
-- Beyond Borders donations: Revolut pocket of Fr Giovann Tabone (MSSP), https://revolut.me/giovann_tab/pocket/SL0E8BDluI, confirmed by the user; QR code is bb-donate-qr.jpg. Raised so far: €1,170 (orange sale). Update BB.raised in beyond-borders.html and the home page panel figure together.
+- Beyond Borders donations: Revolut pocket of Fr Giovann Tabone (MSSP), https://revolut.me/giovann_tab/pocket/SL0E8BDluI, confirmed by the user. Raised so far: €1,170 (orange sale). Update BB.raised in beyond-borders.html and the home page panel figure together.
 - Beyond Borders has no fundraising target (user decision): the meter shows only the total raised, with no progress bar. Keep BB.target null.
 - Open decisions for Beyond Borders: dates, cost per youth (the MSSP link uses the MSSP Oratory site, oratorjumssp.org, as the user asked). These stay as placeholders in the BB settings block until the user supplies them.
 

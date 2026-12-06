@@ -164,31 +164,6 @@
     }
     .hero-lede strong { color: var(--ink); font-weight: 800; }
 
-    /* Raised-so-far badge, high in the hero so visitors see it first */
-    .hero-raised {
-      display: inline-flex; align-items: center;
-      margin: 0 0 1.6rem; padding: .55rem 1.5rem .6rem 1.25rem;
-      background: var(--navy); color: #fff; text-decoration: none;
-      border-left: 8px solid var(--red);
-      box-shadow: 0 18px 36px -18px rgba(0,0,0,.45);
-      transition: transform .3s var(--ease-out), background-color .2s;
-    }
-    .hero-raised:hover { transform: translateY(-2px); background: var(--blue); }
-    .hero-raised:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
-    .hero-raised b {
-      font-size: clamp(3rem, 7vw, 4.6rem); font-weight: 900; letter-spacing: -.04em; line-height: 1;
-      color: var(--gold); font-variant-numeric: tabular-nums;
-    }
-    /* Pops in with the hero so it is the first thing the eye lands on */
-    .js .hero-raised { opacity: 0; transform: scale(.85); }
-    .ready .hero-raised { opacity: 1; transform: none; transition: opacity .5s ease .35s, transform .7s cubic-bezier(.34,1.56,.64,1) .35s, background-color .2s; }
-    .ready .hero-raised:hover { transform: translateY(-2px); }
-    .hero-raised[hidden] { display: none; }
-    /* Phones: logos and flag come first, so lift the total above the title to keep it on the first screen */
-    @media (max-width: 959px) {
-      .hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
-      .hero-raised { order: -1; margin-bottom: 1.2rem; }
-    }
 
     .hero-facts {
       display: flex; flex-wrap: wrap; gap: .5rem 1.5rem;
@@ -461,6 +436,10 @@
       letter-spacing: -.035em; color: var(--blue); font-variant-numeric: tabular-nums;
     }
     .meter-raised small { font-size: .5em; font-weight: 800; letter-spacing: 0; }
+    .meter:not(.is-empty) .meter-raised { transform-origin: left bottom; transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+    .meter:not(.is-empty):hover .meter-raised { transform: scale(1.08); }
+    .meter.no-target .meter-target { font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--ink); }
+    .meter.no-target .meter-top { margin-bottom: 0; align-items: center; }
     .meter-target {
       font-family: 'Poppins', sans-serif; font-size: .9rem; color: var(--ink2);
       font-variant-numeric: tabular-nums;
@@ -676,9 +655,6 @@
       Beyond <span class="h1-red">Borders</span>
     </h1>
 
-    <a class="hero-raised" id="hero-raised" href="#fundraising" aria-label="€1,170 raised so far. See our fundraising">
-      <b data-bb-raised>€1,170</b>
-    </a>
 
     <p class="hero-lede">
       From Malta to the Philippines, then on to <strong>World Youth Day Seoul 2027</strong> in South Korea.
@@ -734,6 +710,27 @@
     <div class="intro-copy rise">
       <h2 class="sec-title">Watch the <em>intro</em></h2>
       <p>Meet Lewz in Motion and see where Beyond Borders is heading: from Malta to the Philippines and on to World Youth Day Seoul 2027.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     FUNDRAISING
+=============================== -->
+<section id="fundraising" class="block">
+  <div class="wrap fund-grid">
+    <div class="rise">
+      <h2 class="sec-title">Fundraising</h2>
+      <p>Every euro goes to the MSSP to bring young Filipinos to World Youth Day Seoul 2027. We'll post every update here, so you can watch the total, and the number of youths it supports, grow with us.</p>
+    </div>
+
+    <div class="meter is-empty rise" id="meter">
+      <div class="meter-top">
+        <div class="meter-raised" id="meter-raised">Target coming soon</div>
+        <div class="meter-target" id="meter-target"></div>
+      </div>
+      <div class="meter-track"><div class="meter-fill" id="meter-fill"></div></div>
+      <p class="meter-note" id="meter-note">Fundraising opens at launch. Follow us to hear first.</p>
     </div>
   </div>
 </section>
@@ -860,27 +857,6 @@
 </section>
 
 <!-- ==============================
-     FUNDRAISING
-=============================== -->
-<section id="fundraising" class="block">
-  <div class="wrap fund-grid">
-    <div class="rise">
-      <h2 class="sec-title">Fundraising</h2>
-      <p>Every euro goes to the MSSP to bring young Filipinos to World Youth Day Seoul 2027. We'll post every update here, so you can watch the total, and the number of youths it supports, grow with us.</p>
-    </div>
-
-    <div class="meter is-empty rise" id="meter">
-      <div class="meter-top">
-        <div class="meter-raised" id="meter-raised">Target coming soon</div>
-        <div class="meter-target" id="meter-target"></div>
-      </div>
-      <div class="meter-track"><div class="meter-fill" id="meter-fill"></div></div>
-      <p class="meter-note" id="meter-note">Fundraising opens at launch. Follow us to hear first.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ==============================
      DONATE
 =============================== -->
 <section id="donate">
@@ -962,7 +938,7 @@
     qrImage:           '',    // e.g. 'Temporary Screenshots/bb-qr-code.jpg'
     target:            null,  // e.g. 5000
     raised:            1170,  // total raised so far, in euros
-    raisedNote:        'From our orange sale. Our full target is coming soon.',  // shown under the total
+    raisedNote:        '',    // optional line under the total
   };
 
   /* ===== APPLY DETAILS ===== */
@@ -1008,29 +984,6 @@
     qr.classList.add('show');
   }
 
-  // Raised-so-far badge in the hero
-  const heroRaised = document.getElementById('hero-raised');
-  if (BB.raised) {
-    const raisedEl = heroRaised.querySelector('[data-bb-raised]');
-    raisedEl.textContent = fmtEUR(BB.raised);
-    heroRaised.setAttribute('aria-label', fmtEUR(BB.raised) + ' raised so far. See our fundraising');
-    // Count up from zero as the badge pops in (skipped for reduced motion)
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      raisedEl.textContent = fmtEUR(0);
-      setTimeout(() => {
-        const t0 = performance.now(), dur = 1400;
-        const step = now => {
-          const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-          raisedEl.textContent = fmtEUR(Math.round(BB.raised * e));
-          if (k < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      }, 450);
-    }
-  } else {
-    heroRaised.hidden = true;
-  }
-
   // Fundraising meter
   const meter = document.getElementById('meter');
   if (BB.target) {
@@ -1055,8 +1008,9 @@
     meter.classList.add('no-target');
     document.getElementById('meter-raised').innerHTML =
       '<small>€</small>' + Number(BB.raised).toLocaleString('en-IE', { maximumFractionDigits: 0 });
-    document.getElementById('meter-target').textContent = 'raised so far';
-    document.getElementById('meter-note').textContent = BB.raisedNote || 'Our full target is coming soon.';
+    document.getElementById('meter-target').textContent = 'Raised so far';
+    const note = document.getElementById('meter-note');
+    if (BB.raisedNote) note.textContent = BB.raisedNote; else note.remove();
   }
 
   /* ===== MOTION ===== */

@@ -20,7 +20,7 @@ Success is donations, follows and shares.
 A small group of friends aged 19–20, not professionals, doing something hard for causes they care about. Each campaign earns its money in a visible, personal way.
 
 ## Capabilities and Constraints
-- Static HTML/CSS/JS, one self-contained file per page, deployed on Netlify. No build step.
+- Static HTML/CSS/JS, one self-contained file per page. Hosted on Cloudflare Workers (static assets): pushes to master on GitHub build with build.sh into dist/ and deploy via wrangler.jsonc. New pages or assets must be added to build.sh. Netlify only keeps the old lewzforwardformen.com domain redirecting to lewzinmotion.com.
 - Forward For Men reads live stats from Supabase (`stats` table, row id 1) and has a hidden admin panel (Ctrl+Shift+A).
 - Every page carries a shared top switcher bar linking Home / Forward For Men / Beyond Borders.
 - Open decisions for Beyond Borders: fundraising target, donation link and QR code, dates, cost per youth (the MSSP link uses the MSSP Oratory site, oratorjumssp.org, as the user asked). These stay as placeholders in the BB settings block until the user supplies them.

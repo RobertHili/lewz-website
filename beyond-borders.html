@@ -451,6 +451,7 @@
       margin-top: .85rem;
       font-family: 'Poppins', sans-serif; font-size: .85rem; color: var(--ink2);
     }
+    .meter.no-target .meter-track { display: none; }
     /* Empty state, shown until a target is set */
     .meter.is-empty .meter-raised { color: var(--ink); font-size: clamp(1.5rem, 3.6vw, 2.1rem); letter-spacing: -.02em; text-transform: uppercase; }
     .meter.is-empty .meter-track { background: var(--paper); border-style: dashed; border-color: #B9C3D9; }
@@ -930,7 +931,8 @@
     msspUrl:           'https://oratorjumssp.org/',    // the MSSP's website — turns their name into a link
     qrImage:           '',    // e.g. 'Temporary Screenshots/bb-qr-code.jpg'
     target:            null,  // e.g. 5000
-    raised:            null,  // e.g. 1250
+    raised:            1170,  // total raised so far, in euros
+    raisedNote:        'From our orange sale. Our full target is coming soon.',  // shown under the total
   };
 
   /* ===== APPLY DETAILS ===== */
@@ -994,6 +996,14 @@
         " That's enough for " + youths + (youths === 1 ? ' youth' : ' youths') + ' so far.';
     }
     meter.dataset.pct = pct;
+  } else if (BB.raised) {
+    // Money raised but no target set yet: show the total on its own, no progress bar.
+    meter.classList.remove('is-empty');
+    meter.classList.add('no-target');
+    document.getElementById('meter-raised').innerHTML =
+      '<small>€</small>' + Number(BB.raised).toLocaleString('en-IE', { maximumFractionDigits: 0 });
+    document.getElementById('meter-target').textContent = 'raised so far';
+    document.getElementById('meter-note').textContent = BB.raisedNote || 'Our full target is coming soon.';
   }
 
   /* ===== MOTION ===== */
